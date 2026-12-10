@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Brand tokens, docs/brand-system.md. Light mode only (spec Section 10) —
+   the dark-mode tokens of the brand file are deliberately not carried over. */
+:root {
+  --body: #F7F5F2;
+  --surface: #FFFFFF;
+  --surface-alt: #E6EBE1;
+  --text-main: #1F1D1B;
+  --text-muted: #5E6E52;
+  --text-meta: #6B6560;
+  --action: #7A1F2B;
+  --action-hover: #5C1520;
+  --action-fg: #FFFFFF;
+  --line: #D9D4CC;
+  --accent: #8A9A7B;
+  --heat-low: #E6EBE1;
+  --heat-high: #7A1F2B;
+  --nodata: #CFCAC2;
+  --nodata-fg: #4A4540;
+  /* Categorical scale: hue runs granate to sage and lightness increases
+     strictly, so the steps stay apart in greyscale and for colour-blind
+     viewers. Each -fg was measured on its own fill (brand file section 1). */
+  --stage-1: #7A1F2B; --stage-fg-1: #FFFFFF;
+  --stage-2: #944229; --stage-fg-2: #FFFFFF;
+  --stage-3: #9F5F2E; --stage-fg-3: #FFFFFF;
+  --stage-4: #B59345; --stage-fg-4: #1F1D1B;
+  --stage-5: #A7BF6F; --stage-fg-5: #1F1D1B;
+  /* Three-level ramp for control level: one hue, three strengths. */
+  --q-high: #7A1F2B;   --q-high-fg: #FFFFFF;
+  --q-medium: #B7C0A6; --q-medium-fg: #1F1D1B;
+  --q-low: #F3F5EF;    --q-low-fg: #1F1D1B;
+  --q-low-line: #C6CDBC;
+}
+
+html { background: var(--body); }
+
+body {
+  margin: 0;
+  background: var(--body);
+  color: var(--text-main);
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  color: var(--action);
+  line-height: 1.25;
+  margin: 0;
+}
+
+a { color: var(--action); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--action-hover); }
+
+*:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+::selection { background: var(--surface-alt); }
+
+/* Hairlines carry structure instead of shadow; no gradients anywhere. */
+table { border-collapse: collapse; }
+
+input, select, textarea { font-family: inherit; font-size: inherit; color: var(--text-main); }
+
+/* Range sliders in brand colours — no browser-default blue. */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  background: transparent;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--line);
+  border-radius: 3px;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -7.5px;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: var(--action);
+  border: none;
+}
+input[type='range']::-moz-range-track {
+  height: 3px;
+  background: var(--line);
+  border-radius: 3px;
+}
+input[type='range']::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border: none;
+  border-radius: 50%;
+  background: var(--action);
+}
+
+input[type='checkbox'] { accent-color: var(--action); width: 17px; height: 17px; }
+
+@media print {
+  body { background: #FFFFFF; }
+}
