@@ -6,3 +6,6 @@ dist
 .DS_Store
 *.local
 coverage
+
+# Netlify CLI local link state
+.netlify
