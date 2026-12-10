@@ -74,6 +74,13 @@ export function formatCostPerTonne(value) {
   return `${formatEuro(v)}/t`
 }
 
+/** Years: never grouped, so 2050 does not render as 2,050. */
+export function formatYear(value) {
+  const v = Number(value)
+  if (!Number.isFinite(v)) return '—'
+  return String(Math.round(v))
+}
+
 export function formatDate(date) {
   const d = date instanceof Date ? date : new Date(date)
   if (Number.isNaN(d.getTime())) return '—'
