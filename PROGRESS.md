@@ -55,7 +55,7 @@ loads, tables scroll inside their own box at tablet and phone width, and every
 piece of rendered text meets its WCAG contrast minimum.
 
 ## Last session
-Session 5 did two things the builder asked for. First, the marginal abatement
+Session 5 did three things the builder asked for. First, the marginal abatement
 cost curve now leads Prioritisation instead of closing it, with a granate
 instruction box ("Model the table below to change this curve") and a button
 that scrolls to the inputs table. Second, less text on screen: a new
@@ -64,7 +64,13 @@ every view behind a closed "What does this mean?" control, including the "Why
 this is the answer" paragraph inside every diagnosis, so the verdict and its
 actions are what a reader meets first. Removed two boxes that duplicated the
 handoff above them on Prioritisation; the edited-figure count moved into the
-curve's header line. Fixed a legibility defect the move exposed: the MACC's
+curve's header line. Third, the PDF's table rules crossed the words: jsPDF draws text from its
+baseline, so a hairline placed from the row height alone landed on the next
+row's capitals — measured at 200 dpi, the rule had one pixel of clearance,
+which is to say none. A new `rowRule` helper centres it in the white band
+between the previous row's descenders and those capitals (now 11px above and
+9px below), and both the data tables and the executive summary's label/value
+list use it. Also fixed a legibility defect the MACC move exposed: the
 "€0 per tCO2e" label was drawn inside the plot, where it crossed the bars and
 was clipped at the right edge — on screen and in the PDF it is now a caption
 under the chart.
@@ -119,6 +125,10 @@ of 25 cards, and the header crushed the tool name to a sliver on a phone.
   clicking — the badge, the gap figure, the recommended actions — stays on the
   page. Contrast was re-measured with every disclosure on the eight views
   forced open: no failures.
+- Session 5: PDF row rules are positioned from font metrics (cap height
+  0.247mm per pt, descender 0.078mm per pt) rather than from the row box, so
+  they stay off the glyphs whatever the font size or the number of wrapped
+  lines in a cell.
 - Session 5: the PDF keeps every explanation in full. A report is read once and
   cannot be clicked, so the "less text" rule is a screen rule, not a document
   rule.

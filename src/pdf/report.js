@@ -128,6 +128,23 @@ class Writer {
     this.y += 4
   }
 
+  /**
+   * The hairline between two rows. jsPDF draws text from its baseline, so a
+   * rule placed from the row height alone lands on the NEXT row's capitals —
+   * which is how the rules came to cross the words. This centres it in the
+   * white band between the previous row's descenders and those capitals.
+   * `size` is in points; cap height and descender are that size in mm.
+   */
+  rowRule(size, leading, pad) {
+    const cap = size * 0.247
+    const desc = size * 0.078
+    const gap = Math.max(0, (leading + pad - cap - desc) / 2)
+    const y = this.y - cap - gap
+    this.doc.setDrawColor(HEX.line)
+    this.doc.setLineWidth(0.12)
+    this.doc.line(M.left, y, M.left + CONTENT_W, y)
+  }
+
   /** Label and value rows, used for the executive summary. */
   pairs(rows, labelWidth = 86) {
     const valueWidth = CONTENT_W - labelWidth - 4
@@ -147,9 +164,7 @@ class Writer {
       this.doc.setTextColor(HEX.ink)
       valueLines.forEach((l, i) => this.doc.text(l, M.left + labelWidth + 4, top + i * 4.2))
       this.y = top + height
-      this.doc.setDrawColor(HEX.line)
-      this.doc.setLineWidth(0.12)
-      this.doc.line(M.left, this.y - 1.5, M.left + CONTENT_W, this.y - 1.5)
+      this.rowRule(8.6, 4.2, 2.2)
     }
     this.y += 2
   }
@@ -198,9 +213,7 @@ class Writer {
         x += wid
       })
       this.y += height
-      this.doc.setDrawColor(HEX.line)
-      this.doc.setLineWidth(0.1)
-      this.doc.line(M.left, this.y - 1.4, M.left + CONTENT_W, this.y - 1.4)
+      this.rowRule(size, size * 0.47, 1.6)
     }
     this.y += 3
   }
