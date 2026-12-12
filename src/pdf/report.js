@@ -224,6 +224,23 @@ class Writer {
   }
 }
 
+/**
+ * The reasoning behind a verdict, printed under the chart it belongs to, so
+ * the report says the same thing the screen does rather than leaving the
+ * reader with a number and no advice.
+ */
+function writeDiagnosis(w, diagnosis) {
+  if (!diagnosis) return
+  w.space(26)
+  w.body('Why this is the answer', { weight: 600, size: 8.2, gap: 0.5 })
+  w.body(diagnosis.why, { size: 8.2, gap: 1.5 })
+  if (diagnosis.actions?.length) {
+    w.body(diagnosis.met ? 'What to watch' : 'What would close it',
+      { weight: 600, size: 8.2, gap: 0.5 })
+    w.bullets(diagnosis.actions.map((a) => a.text), { size: 8 })
+  }
+}
+
 function scenarioLabel(model) {
   if (!model.scenarioActive) return null
   const n = model.adjustedHotspotCount
@@ -433,6 +450,14 @@ export async function buildReport(model) {
     `${REMOVALS_2024.label}: ${formatInteger(REMOVALS_2024.value)} tCO2e.`,
     REMOVALS_2024.note,
   ])
+  if (model.diagnosis.flag.requirement) {
+    w.space(30)
+    w.body('Why this applies', { weight: 600, size: 8.2, gap: 0.5 })
+    w.body(model.diagnosis.flag.requirement.why, { size: 8.2, gap: 1.5 })
+    w.body('What it obliges you to do', { weight: 600, size: 8.2, gap: 0.5 })
+    w.bullets([model.diagnosis.flag.requirement.action.text], { size: 8 })
+  }
+
   w.subheading('No-deforestation commitment')
   w.pairs([
     { label: 'Commodities in scope', value: NO_DEFORESTATION.commodities },
@@ -515,6 +540,7 @@ export async function buildReport(model) {
       gap: model.gap[bucket.id],
       format: num,
     })
+    writeDiagnosis(w, model.diagnosis[bucket.id])
   }
   w.space(60)
   w.subheading('Supplier engagement coverage')
@@ -527,6 +553,7 @@ export async function buildReport(model) {
     coverage: model.supplier.coverage,
     target: model.supplier.target,
   })
+  writeDiagnosis(w, model.diagnosis.supplier)
   w.subheading('Reduction by lever type in 2032')
   const wedgeRows = Object.entries(model.wedges.total).sort((a, b) => b[1][last] - a[1][last])
   if (wedgeRows.length) {
@@ -640,6 +667,7 @@ export async function buildReport(model) {
       ? `Above the ${formatPercent(SIGNIFICANCE_THRESHOLD, 0)} threshold - base year and targets must be recalculated.`
       : `Below the ${formatPercent(SIGNIFICANCE_THRESHOLD, 0)} threshold - no recalculation required on the items applied.`,
   ], { colour: model.significance.above ? HEX.granate : HEX.ink })
+  writeDiagnosis(w, model.diagnosis.significance)
   w.subheading('Method change against physical change')
   {
     const steps = []

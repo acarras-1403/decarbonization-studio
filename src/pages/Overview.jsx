@@ -26,6 +26,7 @@ import Disclosure from '../components/ui/Disclosure.jsx'
 import { PageHead, SectionHead, Stat, Verdict } from '../components/ui/Section.jsx'
 import InfoPoint from '../components/ui/InfoPoint.jsx'
 import { ProcessMap } from '../components/Journey.jsx'
+import Diagnosis, { Requirement } from '../components/Diagnosis.jsx'
 import JourneyChart from '../components/charts/JourneyChart.jsx'
 import ScopeDonut from '../components/charts/ScopeDonut.jsx'
 
@@ -199,15 +200,8 @@ export default function Overview() {
                     <dd>{`${formatNumber(intensity.target2032)} tCO2e per €M`}</dd>
                   </div>
                 </dl>
-                <p
-                  className="mt-2.5 border-t border-line pt-2 text-[14.5px] font-semibold"
-                  style={{ color: statusSolid(gap.met ? 'On track' : 'At risk') }}
-                >
-                  {gap.met
-                    ? `Target met with ${formatNumber(-gap.value)} tCO2e headroom on the selected levers.`
-                    : `Shortfall of ${formatNumber(gap.value)} tCO2e on the selected levers.`}
-                </p>
-                <Link to="/dashboard" className="mt-1.5 inline-block text-[15px] font-semibold">
+                <Diagnosis className="mt-3" diagnosis={model.diagnosis[bucket.id]} />
+                <Link to="/dashboard" className="mt-2.5 inline-block text-[15px] font-semibold">
                   See the pathway behind this &rarr;
                 </Link>
               </Disclosure>
@@ -263,20 +257,22 @@ export default function Overview() {
               value={formatPercent(base.flagShareOfTotal * 100)}
               note={`${formatNumber(base.flag)} tCO2e of ${formatNumber(base.total)} tCO2e`}
             />
-            <div className="mt-2.5">
+            <div className="mb-2.5 mt-2.5">
               <Verdict
                 ok={base.flagRequired}
                 okLabel="FLAG target required"
                 failLabel="FLAG target not required"
               >
                 {base.flagRequired
-                  ? 'FLAG is at or above 20% of the total, so a separate FLAG target is required — '
-                    + 'it is not a choice.'
+                  ? 'Not a choice — see why below.'
                   : 'FLAG has fallen below 20% of the total in this scenario. The FLAG target is '
                     + 'still shown, labelled voluntary.'}
                 <InfoPoint term="flagThreshold" />
               </Verdict>
             </div>
+            {model.diagnosis.flag.requirement ? (
+              <Requirement requirement={model.diagnosis.flag.requirement} />
+            ) : null}
             <p className="mt-2.5 border-t border-line pt-2 text-[14px] font-semibold text-text-muted">
               Split by LSRS category
               <InfoPoint term="lsrs" />
@@ -359,15 +355,16 @@ export default function Overview() {
                 + `against a ${formatPercent(SUPPLIER_ENGAGEMENT.targetShare, 0)} target by `
                 + `${SUPPLIER_ENGAGEMENT.targetYear}`}
             />
-            <div className="mt-2.5">
-              <Verdict ok={model.supplier.met}>
-                {model.supplier.met
-                  ? 'The selected supplier engagement levers reach the target.'
-                  : `Short of the target by ${formatPercent(model.supplier.shortfall, 0)} of Category 1 emissions.`}
-                <InfoPoint term="supplierCoverage" />
-              </Verdict>
-            </div>
-            <p className="mt-2 text-[14px] text-text-meta">{SUPPLIER_ENGAGEMENT.basis}</p>
+            <Diagnosis
+              className="mt-2.5"
+              diagnosis={model.diagnosis.supplier}
+              okLabel="Coverage target met"
+              failLabel="Short of coverage target"
+            />
+            <p className="mt-2 text-[14px] text-text-meta">
+              {SUPPLIER_ENGAGEMENT.basis}
+              <InfoPoint term="supplierCoverage" />
+            </p>
             <Link to="/dashboard" className="mt-1.5 inline-block text-[15px] font-semibold">
               See the coverage path &rarr;
             </Link>

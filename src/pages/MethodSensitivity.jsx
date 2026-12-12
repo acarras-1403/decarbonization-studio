@@ -15,6 +15,7 @@ import Button from '../components/ui/Button.jsx'
 import { PageHead, SectionHead, Stat, Verdict } from '../components/ui/Section.jsx'
 import InfoPoint from '../components/ui/InfoPoint.jsx'
 import { NextStep } from '../components/Journey.jsx'
+import Diagnosis from '../components/Diagnosis.jsx'
 import BridgeChart from '../components/charts/BridgeChart.jsx'
 
 function Meter({ value, threshold, above }) {
@@ -130,10 +131,12 @@ export default function MethodSensitivity() {
               ? 'Base year and targets must be recalculated.'
               : 'No recalculation required on the items applied.'}
           </Verdict>
-          <p className="max-w-prose text-[15px] text-text-meta">
-            Each item is small on its own. Applied together they cross the threshold — which is why
-            method changes are tracked cumulatively, not one at a time.
-          </p>
+          <Diagnosis
+            diagnosis={model.diagnosis.significance}
+            okLabel="Below threshold"
+            failLabel="Recalculation required"
+            actionsLabel="What this obliges you to do"
+          />
         </CardBody>
       </Card>
 

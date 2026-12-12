@@ -11,6 +11,7 @@ import Card, { CardBody, CardHeader } from '../components/ui/Card.jsx'
 import { Empty, PageHead, SectionHead, Stat, Verdict } from '../components/ui/Section.jsx'
 import InfoPoint from '../components/ui/InfoPoint.jsx'
 import { NextStep } from '../components/Journey.jsx'
+import Diagnosis from '../components/Diagnosis.jsx'
 import PathwayChart from '../components/charts/PathwayChart.jsx'
 import WedgeChart from '../components/charts/WedgeChart.jsx'
 import CoverageChart from '../components/charts/CoverageChart.jsx'
@@ -131,6 +132,7 @@ export default function Dashboard() {
             target={model.targets[bucket]}
             gap={gap}
           />
+          <Diagnosis className="mt-5" diagnosis={model.diagnosis[bucket]} />
         </CardBody>
       </Card>
 
@@ -181,10 +183,15 @@ export default function Dashboard() {
                 </ul>
               </>
             ) : (
-              <Empty title="No reduction to show in this bucket">
-                <p>Select levers that act on this bucket to see the wedges.</p>
-                <Link to="/levers" className="mt-2 inline-block font-semibold">Open the lever library</Link>
-              </Empty>
+              <>
+                <Empty title="No reduction to show in this bucket">
+                  <p>
+                    Nothing you have selected acts on this bucket, so there is no wedge to draw.
+                    The reasoning below says what would act on it.
+                  </p>
+                </Empty>
+                <Diagnosis className="mt-4" diagnosis={model.diagnosis[bucket]} />
+              </>
             )}
           </CardBody>
         </Card>
@@ -212,6 +219,12 @@ export default function Dashboard() {
               years={model.supplier.years}
               coverage={model.supplier.coverage}
               target={model.supplier.target}
+            />
+            <Diagnosis
+              className="mt-5"
+              diagnosis={model.diagnosis.supplier}
+              okLabel="Coverage target met"
+              failLabel="Short of coverage target"
             />
             <p className="mt-3 text-[15px] text-text-meta">
               {model.selectedLevers.filter((l) => l.coverageGained).length

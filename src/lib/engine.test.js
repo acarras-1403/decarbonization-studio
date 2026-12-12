@@ -6,6 +6,7 @@ import { HOTSPOTS } from '../data/hotspots.js'
 import { LEVERS } from '../data/levers.js'
 import { defaultLeverState } from '../data/levers.js'
 import { COMPANY } from '../data/company.js'
+import { METHOD_ITEMS } from '../data/methodItems.js'
 
 const defaults = (over = {}) => ({
   growth: COMPANY.revenueGrowthDefault,
@@ -291,5 +292,95 @@ describe('scenario and gap', () => {
     expect(revenueAt(2032, 0.10)).toBeCloseTo(535.897, 3)
     expect(targetAt(6000, 0.042, 2032)).toBeCloseTo(3984, 9)
     expect(targetAt(6000, 0.042, 2024)).toBe(6000)
+  })
+})
+
+// --- Diagnosis -------------------------------------------------------------
+// The recommendations are shown to a reader as advice, so they are tested like
+// any other output: they must agree with the numbers they are derived from.
+
+describe('diagnosis', () => {
+  const none = buildModel({ growth: 0.1, methods: [], adjust: {}, selected: [], levers: {} })
+  const all = buildModel({
+    growth: 0.1, methods: [], adjust: {}, selected: LEVERS.map((l) => l.id), levers: {},
+  })
+
+  it('gives every bucket a cause and at least one thing to do', () => {
+    for (const id of ['s12', 's3nonflag', 'flag', 'total']) {
+      for (const model of [none, all]) {
+        const d = model.diagnosis[id]
+        expect(d.why.length).toBeGreaterThan(40)
+        expect(d.actions.length).toBeGreaterThan(0)
+        for (const a of d.actions) {
+          expect(a.text.length).toBeGreaterThan(20)
+          expect(a.to).toMatch(/^\//)
+          expect(a.cta.length).toBeGreaterThan(0)
+        }
+      }
+    }
+  })
+
+  it('never claims a gap is closable when the potential pathway misses the target', () => {
+    for (const model of [none, all]) {
+      for (const id of ['s12', 's3nonflag', 'flag', 'total']) {
+        const d = model.diagnosis[id]
+        const potential = model.potential[id][model.years.length - 1]
+        expect(d.closable).toBe(potential <= model.gap[id].target + 1e-9)
+      }
+    }
+  })
+
+  it('does not tell the reader to pick levers when selection cannot close the gap', () => {
+    const d = all.diagnosis.s3nonflag
+    expect(d.closable).toBe(false)
+    expect(d.actions.some((a) => /Raise the ambition/.test(a.text))).toBe(true)
+    expect(d.actions.some((a) => /nothing left to add/.test(a.text))).toBe(true)
+  })
+
+  it('names the areas that actually carry the residual emissions', () => {
+    const residual = all.residualByArea.s3nonflag
+    const top = Object.entries(residual).sort((a, b) => b[1] - a[1])[0][0]
+    expect(all.diagnosis.s3nonflag.actions.some((a) => a.text.includes(top))).toBe(true)
+  })
+
+  it('treats the FLAG threshold as a requirement, not a shortfall to fix with levers', () => {
+    const req = all.diagnosis.flag.requirement
+    expect(req).not.toBeNull()
+    expect(req.why).toMatch(/not a shortfall/)
+    expect(req.action.text).not.toMatch(/select/i)
+  })
+
+  it('treats a significant restatement as an accounting obligation', () => {
+    const restated = buildModel({
+      growth: 0.1, methods: METHOD_ITEMS.map((m) => m.id), adjust: {}, selected: [], levers: {},
+    })
+    const d = restated.diagnosis.significance
+    expect(d.met).toBe(false)
+    expect(d.actions[0].text).toMatch(/no lever fixes it/)
+    expect(d.actions[0].text).not.toMatch(/select more/i)
+  })
+
+  it('explains supplier coverage by the levers that move it, not by tonnes', () => {
+    expect(none.diagnosis.supplier.met).toBe(false)
+    expect(none.diagnosis.supplier.actions[0].text).toMatch(/percentage points/)
+    expect(all.diagnosis.supplier.met).toBe(true)
+  })
+})
+
+describe('diagnosis wording', () => {
+  it('does not claim levers reduced anything in a bucket they do not touch', () => {
+    const none = buildModel({ growth: 0.1, methods: [], adjust: {}, selected: [], levers: {} })
+    for (const id of ['s12', 's3nonflag', 'flag', 'total']) {
+      const { why } = none.diagnosis[id]
+      expect(why).not.toMatch(/bring it down to/)
+      expect(why).toMatch(/sits exactly on/)
+    }
+  })
+
+  it('does say levers reduced something once they do', () => {
+    const all = buildModel({
+      growth: 0.1, methods: [], adjust: {}, selected: LEVERS.map((l) => l.id), levers: {},
+    })
+    expect(all.diagnosis.s3nonflag.why).toMatch(/bring it down to/)
   })
 })

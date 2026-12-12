@@ -4,12 +4,15 @@
 > anything. Update it at every save point. Replace content — do not append.
 > History lives in git.
 
-**Session:** 3 — 12 December 2026
+**Session:** 4 — 12 December 2026
 **Last updated:** 12 December 2026
 **Live URL:** https://decarbonization-studio.netlify.app — Netlify project `decarbonization-studio` (ID `ab589a8b-b98e-4fc8-ab4c-576fad54eaef`)
 
 ## Current state
-The tool is built and complete. Session 3 cut the Overview back after the
+The tool is built and complete. Session 4 added the reasoning behind every
+verdict: each one now says why the number came out that way and what would
+change it, with recommendations computed from the model rather than written as
+copy. Session 3 cut the Overview back after the
 builder found it crowded; session 2 reworked the way the tool guides the
 visitor: the Overview is now a welcome and a seven-step process map, every view
 opens with a handoff to the next step, concepts carry ⓘ definitions, scope
@@ -49,6 +52,18 @@ loads, tables scroll inside their own box at tablet and phone width, and every
 piece of rendered text meets its WCAG contrast minimum.
 
 ## Last session
+Session 4 added a diagnosis to every verdict in the tool — the three target
+buckets and the total, supplier coverage, the FLAG requirement and the
+significance threshold — on the Overview, the dashboard, method sensitivity
+and in the PDF. The recommendations are computed in the engine from a new
+"potential" pathway (every lever applied, overlaps included), so they state
+exactly whether selecting more levers can close a gap, name the three biggest
+unselected levers, and name the hotspot areas that still carry the residual
+when it cannot. Seven new unit tests hold the advice to the numbers. Fixed two
+defects: the significance block was headed "What would close it" for something
+that is an obligation rather than a gap, and with nothing selected the text
+claimed levers "bring it down to" a figure identical to business as usual.
+
 Session 3 decluttered the Overview to the builder's direction: removed the
 gap-tile dashboard section, moved the target cards under the journey chart and
 made them open on click instead of showing everything, made the four
@@ -148,7 +163,7 @@ of 25 cards, and the header crushed the tool name to a sliver on a phone.
 - The two lever types past the fifth step of the categorical scale reuse a fill and carry a hatch, per the brand rule against inventing a sixth hue.
 
 ## Known issues
-- Netlify free plan: 300 credits/month shared with two live sites, ~15 credits per production deploy. TWO of the three allowed deploys have been used (session 1, and sessions 2+3 together on 12 December, deploy id 6b1d11b29938044674cf8c3c). One deploy remains.
+- Netlify free plan: 300 credits/month shared with two live sites, ~15 credits per production deploy. TWO of the three allowed deploys have been used (session 1, and sessions 2+3 together on 12 December, deploy id 6b1d11b29938044674cf8c3c). ONE deploy remains, and session 4 is not yet on it — the live site is sessions 2+3.
 - The repo is linked to Netlify, so pushes to main can trigger builds. Builder: pause automatic builds in the Netlify project before merging this branch to main, or that merge spends a second deploy.
 - Session state is React state by design (D2), so a browser reload resets selections, the scenario and the restatements. Deep links open at defaults — that is intended, not a bug.
 
