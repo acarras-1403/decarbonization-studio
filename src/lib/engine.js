@@ -164,6 +164,7 @@ export function buildModel(state) {
   const adjust = state.adjust || {}
   const selected = state.selected || []
   const leverState = state.levers || {}
+  const statuses = state.statuses || {}
 
   const base = buildBase(methods, adjust)
   const levers = LEVERS.map((l) => effectiveLever(l, leverState))
@@ -377,7 +378,7 @@ export function buildModel(state) {
   }
 
   return {
-    state: { growth, methods, adjust, selected, leverState },
+    state: { growth, methods, adjust, selected, leverState, statuses },
     years: YEARS,
     revenue,
     base,
@@ -407,6 +408,15 @@ export function buildModel(state) {
     significance,
     bridge,
   }
+}
+
+/**
+ * The delivery status a project shows: the one the visitor dragged it to, else
+ * the library default. Status is presentation only — it never feeds the
+ * pathway, the gap or the cost curve.
+ */
+export function statusOf(lever, statuses) {
+  return statuses?.[lever.id] || lever.implementation.status
 }
 
 /** Fills {original} and {restated} in a method item's client message. */

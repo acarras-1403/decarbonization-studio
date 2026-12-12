@@ -17,6 +17,10 @@ function initialState() {
     selected: [],
     methods: [],
     levers: defaultLeverState(),
+    // Kanban status overrides, lever id -> status. Builder override of spec
+    // Section 12 "editable project management": the board can be dragged, but
+    // only for this visit. Empty means every project shows its library status.
+    statuses: {},
   }
 }
 
@@ -62,6 +66,10 @@ function reducer(state, action) {
         },
       }
     }
+    case 'setLeverStatus':
+      return { ...state, statuses: { ...state.statuses, [action.id]: action.status } }
+    case 'resetStatuses':
+      return { ...state, statuses: {} }
     case 'setGrowth':
       return { ...state, growth: action.value }
     case 'setAdjust':

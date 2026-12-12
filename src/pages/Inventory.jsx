@@ -12,6 +12,8 @@ import { formatInteger, formatNumber, formatPercent } from '../lib/format.js'
 import Card, { CardBody, CardHeader } from '../components/ui/Card.jsx'
 import Button from '../components/ui/Button.jsx'
 import { PageHead, SectionHead } from '../components/ui/Section.jsx'
+import InfoPoint from '../components/ui/InfoPoint.jsx'
+import { NextStep } from '../components/Journey.jsx'
 import HotspotPanel from '../components/HotspotPanel.jsx'
 
 const W = 760
@@ -61,9 +63,13 @@ export default function Inventory() {
           </span>
         )}
       >
-        Drill from the total down to a hotspot. Opening a hotspot shows its FLAG split and the
-        levers available for it.
+        {'This is your baseline — the base year footprint, as reported, locked. Click any block to '
+          + 'go a level deeper: total, scope, category, area, then a single hotspot. Open a hotspot '
+          + 'and you will see the levers that act on it, and you can select them from right there.'}
+        <InfoPoint term="scope3" />
       </PageHead>
+
+      <NextStep from="/inventory" />
 
       <Card>
         <CardHeader className="flex flex-wrap items-center justify-between gap-3">
@@ -312,7 +318,7 @@ export default function Inventory() {
       </section>
 
       <section className="mt-6">
-        <SectionHead title="Locked baseline, as reported">
+        <SectionHead title={<>Locked baseline, as reported<InfoPoint term="scenario" /></>}>
           The figures below never move. Method restatements and scenarios are shown against them.
         </SectionHead>
         <Card tone="alt">

@@ -122,7 +122,7 @@ export const LEVERS = [
     description: 'Rooftop solar and renewable electricity sourcing at the spinning, weaving and knitting mills, supported by co-investment.',
     implementation: {
       project: 'Tier 2 renewable electricity', owner: 'Head of Sourcing',
-      status: 'Delayed', risk: 'High',
+      status: 'At risk', risk: 'High',
       risks: ['Rooftop ownership and lease terms block solar at rented mills.', 'Renewable instruments are thin or unavailable in some sourcing markets.'],
       advice: ['Start where the mill owns its roof — that is where the project closes fastest.', 'Where instruments do not exist, fund efficiency instead and say so in the inventory.'],
     },
@@ -148,7 +148,7 @@ export const LEVERS = [
     description: 'Replace virgin polyester with mechanically recycled polyester on the lines where performance allows it.',
     implementation: {
       project: 'Recycled polyester conversion', owner: 'Head of Materials',
-      status: 'On track', risk: 'Medium',
+      status: 'At risk', risk: 'Medium',
       risks: ['Recycled feedstock prices sit above virgin for most of the period.', 'Chain-of-custody claims need certification at every converter.'],
       advice: ['Convert the highest-volume base fabrics first — the price premium is smallest there.', 'Hold certification at yarn level so the claim survives a converter change.'],
     },
@@ -226,7 +226,7 @@ export const LEVERS = [
     description: 'Raise minimum abrasion, pilling and seam-strength requirements so garments last longer and replacement volume falls.',
     implementation: {
       project: 'Durability specification', owner: 'Head of Product Quality',
-      status: 'On track', risk: 'Medium',
+      status: 'Not started', risk: 'Medium',
       risks: ['The emission benefit depends on customers replacing garments less often, which is hard to evidence.', 'Higher standards raise reject rates at first.'],
       advice: ['Keep the modelled benefit conservative and label it as an assumption.', 'Give suppliers the test protocol and a trial season before it becomes binding.'],
     },
@@ -252,7 +252,7 @@ export const LEVERS = [
     description: 'Cut the volume that is produced and never sold at full price, through better demand planning and made-to-order capsules.',
     implementation: {
       project: 'Demand planning and made-to-order', owner: 'Chief Commercial Officer',
-      status: 'On track', risk: 'Medium',
+      status: 'Delayed', risk: 'Medium',
       risks: ['Buying and merchandising incentives reward availability, not accuracy.', 'Made-to-order needs shorter supplier lead times than Tier 1 currently offers.'],
       advice: ['Change the buying targets first — the planning tool follows, not the other way round.', 'Pilot made-to-order on high-margin, low-variance styles.'],
     },
@@ -266,7 +266,7 @@ export const LEVERS = [
     description: 'Bring the main fabric mills to validated science-based targets through training, shared data and co-investment.',
     implementation: {
       project: 'Tier 2 science-based target programme', owner: 'Head of Sustainability',
-      status: 'On track', risk: 'High',
+      status: 'Delayed', risk: 'High',
       risks: ['Mills serve many brands and may not prioritise one customer’s programme.', 'Target validation takes longer than the engagement window.', 'Data sharing is treated as commercially sensitive.'],
       advice: ['Run the programme jointly with other brands buying from the same mills.', 'Count a committed target as progress, and report validated separately.'],
     },
@@ -280,7 +280,7 @@ export const LEVERS = [
     description: 'Bring the assembly units to validated science-based targets, using the closer commercial relationship at Tier 1.',
     implementation: {
       project: 'Tier 1 science-based target programme', owner: 'Supplier Development Manager',
-      status: 'On track', risk: 'Medium',
+      status: 'At risk', risk: 'Medium',
       risks: ['Smaller units lack the staff to build an inventory alone.', 'Supplier rotation between seasons loses the work already done.'],
       advice: ['Provide the inventory template and a named contact, not only the training.', 'Tie the programme to the units with multi-season contracts.'],
     },
@@ -293,7 +293,7 @@ export const LEVERS = [
     description: 'Rotational and adaptive grazing on supplying farms, reducing land management emissions and building soil carbon.',
     implementation: {
       project: 'Regenerative wool programme', owner: 'Raw Materials Manager',
-      status: 'Not started', risk: 'High',
+      status: 'At risk', risk: 'High',
       risks: ['Soil carbon gains reverse if practices lapse, and must be monitored for decades.', 'Farms sell into a pooled clip, so the fibre cannot always be traced to the practice.', 'Measurement cost per farm is high relative to the volume bought.'],
       advice: ['Work through an existing grower group rather than farm by farm.', 'Separate the removals claim from the emission reduction — the two are reported differently.'],
     },
@@ -306,7 +306,7 @@ export const LEVERS = [
     description: 'Soil testing, split application and precision nitrogen on supplying cotton farms, cutting nitrous oxide and fertiliser cost.',
     implementation: {
       project: 'Precision nitrogen for cotton', owner: 'Raw Materials Manager',
-      status: 'On track', risk: 'Medium',
+      status: 'Delayed', risk: 'Medium',
       risks: ['Yield loss in a dry season would end farmer participation.', 'Nitrous oxide is modelled, not measured, so the reduction is hard to verify.'],
       advice: ['Underwrite the first season’s yield risk — it is cheaper than losing the cohort.', 'Record application rates per field so the inventory can use real data.'],
     },
@@ -332,7 +332,7 @@ export const LEVERS = [
     description: 'Exclude leather and viscose linked to land converted after the 2020 cutoff date, with traceability and monitoring behind it.',
     implementation: {
       project: 'Deforestation-free sourcing', owner: 'Head of Sustainability',
-      status: 'On track', risk: 'High',
+      status: 'At risk', risk: 'High',
       risks: ['Traceability for leather stands at 40%, so part of the volume cannot yet be verified.', 'Excluding a region can shift demand rather than remove the conversion.', 'Monitoring data and supplier declarations disagree in some origins.'],
       advice: ['Publish the cutoff date and the consequence of non-compliance before the season opens.', 'Treat untraceable volume as non-compliant in the model, not as unknown.'],
     },
@@ -345,7 +345,7 @@ export const LEVERS = [
     description: 'Source viscose only from certified low-risk pulp, with chain of custody held to the dissolving pulp mill.',
     implementation: {
       project: 'Certified pulp for viscose', owner: 'Head of Materials',
-      status: 'On track', risk: 'Medium',
+      status: 'Delayed', risk: 'Medium',
       risks: ['Certified dissolving pulp capacity is concentrated in few mills.', 'Chain of custody breaks at the fibre producer if not contracted explicitly.'],
       advice: ['Contract chain of custody with the fibre producer, not only with the fabric mill.', 'Keep viscose traceability at or above the current 65% as a condition of growth.'],
     },

@@ -11,6 +11,8 @@ import { typeFill, typePattern, typeText } from '../lib/palette.js'
 import Card, { CardBody, CardHeader } from '../components/ui/Card.jsx'
 import Button from '../components/ui/Button.jsx'
 import { PageHead } from '../components/ui/Section.jsx'
+import InfoPoint from '../components/ui/InfoPoint.jsx'
+import { Callout, NextStep } from '../components/Journey.jsx'
 
 function TypeBadge({ type }) {
   return (
@@ -171,17 +173,43 @@ export default function Levers() {
       <PageHead
         title="Levers"
         aside={(
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-brand border border-line bg-surface px-3 py-1.5 text-[14px] text-text-meta">
-              {`${formatInteger(state.selected.length)} of ${formatInteger(LEVERS.length)} selected`}
-            </span>
-            <Button as={Link} to="/prioritisation" size="sm">Go to prioritisation</Button>
-          </div>
+          <span className="rounded-brand border border-line bg-surface px-3 py-1.5 text-[14px] text-text-meta">
+            {`${formatInteger(state.selected.length)} of ${formatInteger(LEVERS.length)} selected`}
+          </span>
         )}
       >
-        The whole library. Selecting a lever here selects it in the inventory, the prioritisation
-        table, the dashboard, implementation, training and the PDF.
+        {'The aim here is to choose what Garment Corp will actually do. '
+          + `${formatInteger(LEVERS.length)} levers, each tied to the hotspots it affects. Browse `
+          + 'them by hotspot to attack your biggest numbers first, or by type to see the shape of '
+          + 'the strategy. Nothing is committed: selecting a lever adds it to the model everywhere '
+          + 'at once, and every number behind it is editable in the next step.'}
+        <InfoPoint term="lever" />
       </PageHead>
+
+      <NextStep from="/levers" />
+
+      {state.selected.length ? (
+        <Callout
+          title={`Good — ${formatInteger(state.selected.length)} lever`
+            + `${state.selected.length === 1 ? '' : 's'} selected.`}
+          to="/prioritisation"
+          cta="Go to Prioritisation"
+        >
+          <p>
+            {'Those are the bones of the strategy. Now set the numbers behind them: how much each '
+              + 'one cuts, when it starts, what it costs, how much of it Garment Corp controls. '
+              + 'Those inputs are the strategy — everything downstream is calculated from them.'}
+          </p>
+        </Callout>
+      ) : (
+        <Callout title="Nothing selected yet.">
+          <p>
+            {'Tick a lever to add it to the model. If you want to see the pathway move immediately, '
+              + 'start with "Select all quick wins" below — those are the four that pay for '
+              + 'themselves.'}
+          </p>
+        </Callout>
+      )}
 
       <Card className="mb-5">
         <CardBody className="space-y-3">

@@ -64,7 +64,7 @@ export default function Shell({ children }) {
   return (
     <div className="min-h-screen bg-body">
       <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-[1500px] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3.5 md:px-6">
+        <div className="mx-auto flex max-w-[1500px] flex-wrap items-center gap-x-4 gap-y-2.5 px-4 py-3.5 md:gap-x-6 md:px-6">
           <button
             type="button"
             className="rounded-brand border border-action px-3 py-1.5 text-[15px] font-semibold text-action lg:hidden"
@@ -73,8 +73,11 @@ export default function Shell({ children }) {
           >
             Menu
           </button>
-          <div className="min-w-0 flex-1">
-            <h1 className="truncate text-[25px] leading-tight">Decarbonization Studio</h1>
+          {/* On a narrow screen the name takes a row of its own; squeezed
+              between the menu button and the actions it collapsed to a
+              sliver. */}
+          <div className="order-first w-full min-w-0 lg:order-none lg:w-auto lg:flex-1">
+            <h1 className="truncate text-[22px] leading-tight md:text-[25px]">Decarbonization Studio</h1>
             <p className="truncate text-[15px] text-text-meta">
               {`${COMPANY.name} — ${COMPANY.descriptor}`}
             </p>

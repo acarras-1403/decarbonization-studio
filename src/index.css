@@ -33,6 +33,18 @@
   --q-medium: #B7C0A6; --q-medium-fg: #1F1D1B;
   --q-low: #F3F5EF;    --q-low-fg: #1F1D1B;
   --q-low-line: #C6CDBC;
+  /* Status palette — builder override of the brand rule "granate is the only
+     action colour" (recorded in PROGRESS.md). Granate now means "this is
+     clickable" and nothing else; delivery status gets its own three hues so
+     bad news reads at a glance. Every pair measured against #F7F5F2 and
+     against its own tint: main on page bg 5.3-6.0:1, white on main
+     5.7-6.5:1, main on tint 4.9-5.6:1. The tints are too pale to carry
+     meaning alone (1.07:1 on the page), so a column or card always pairs its
+     tint with a solid hairline and a solid header in the same hue. */
+  --st-ontrack: #2F6B40;     --st-ontrack-soft: #E9F0EA;
+  --st-atrisk: #A14A06;      --st-atrisk-soft: #FAECE0;
+  --st-delayed: #B3261E;     --st-delayed-soft: #FBE9E7;
+  --st-notstarted: #6B6560;  --st-notstarted-soft: #EFECE7;
 }
 
 html { background: var(--body); }

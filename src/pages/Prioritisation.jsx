@@ -14,6 +14,8 @@ import { formatCostPerTonne, formatEuro, formatInteger, formatNumber, formatPerc
 import Card, { CardBody, CardHeader } from '../components/ui/Card.jsx'
 import Button from '../components/ui/Button.jsx'
 import { PageHead, SectionHead, Stat } from '../components/ui/Section.jsx'
+import InfoPoint from '../components/ui/InfoPoint.jsx'
+import { Callout, NextStep } from '../components/Journey.jsx'
 import MaccChart from '../components/charts/MaccChart.jsx'
 
 const COLUMNS = [
@@ -201,12 +203,50 @@ export default function Prioritisation() {
     )
   }
 
+  const editedPerLever = LEVERS
+    .filter((l) => state.selected.includes(l.id))
+    .map((l) => editedFields(l, state.levers).length)
+  const editedTotal = editedPerLever.reduce((a, b) => a + b, 0)
+  const editedLeverCount = editedPerLever.filter((n) => n > 0).length
+
   return (
     <>
       <PageHead title="Prioritisation">
-        Every input is pre-filled and editable for this session. Cost per tonne and the curve
-        recalculate as you type. Edited cells carry a marker; nothing is saved after the tab closes.
+        {'These inputs are the strategy. Every reduction, start year, investment and saving in the '
+          + 'table below feeds the pathway, the gap, the cost curve and the PDF. They arrive '
+          + 'pre-filled with plausible figures — change any of them and watch the curve move. '
+          + 'Edited cells carry a marker, and nothing is saved, so experiment freely.'}
+        <InfoPoint term="costPerTonne" />
       </PageHead>
+
+      <NextStep from="/prioritisation" />
+
+      {!state.selected.length ? (
+        <Callout title="The table is empty." to="/levers" cta="Go and pick levers">
+          <p>
+            {'There is nothing to prioritise until you have chosen some levers. Pick them first, '
+              + 'then come back and set the numbers behind each one.'}
+          </p>
+        </Callout>
+      ) : editedTotal ? (
+        <Callout title="Your inputs are in." to="/dashboard" cta="Open the dashboard">
+          <p>
+            {`You have changed ${formatInteger(editedTotal)} figure`
+              + `${editedTotal === 1 ? '' : 's'} across `
+              + `${formatInteger(editedLeverCount)} lever`
+              + `${editedLeverCount === 1 ? '' : 's'}. Now go and see what they add up to against `
+              + 'the 2032 targets — the dashboard reads straight off this table.'}
+          </p>
+        </Callout>
+      ) : (
+        <Callout title="Defaults are in place." to="/dashboard" cta="See them modelled">
+          <p>
+            {'Every figure below is a starting assumption, not a measurement. Change the ones you '
+              + 'would argue with — the reduction rate and the start year move the pathway most — '
+              + 'or go straight to the dashboard and see where the defaults land.'}
+          </p>
+        </Callout>
+      )}
 
       <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat
@@ -378,9 +418,12 @@ export default function Prioritisation() {
       </Card>
 
       <section>
-        <SectionHead title="Marginal abatement cost curve">
-          Bar width is the tCO2e avoided per year in 2032 if the lever ran on its own. Bar height is
-          the cost per tonne. Bars below the zero line save money.
+        <SectionHead title={<>Marginal abatement cost curve<InfoPoint term="macc" /></>}>
+          Read this before you argue about budget. Bar width is the tCO2e avoided per year in 2032
+          if the lever ran on its own; bar height is what each of those tonnes costs. Everything
+          below the zero line pays for itself, so it should be done whether or not there is a
+          target. Click a bar to open that lever.
+          <InfoPoint term="standalone" />
         </SectionHead>
         <Card>
           <CardHeader className="flex flex-wrap items-center justify-between gap-3">

@@ -1,4 +1,5 @@
 import { cn } from '../../lib/cn.js'
+import { statusSolid } from '../../lib/palette.js'
 
 /** A page heading with its one-line purpose. */
 export function PageHead({ title, children, aside }) {
@@ -39,14 +40,19 @@ export function Stat({ label, value, unit, note, tone = 'plain' }) {
   )
 }
 
-/** A yes/no verdict with the reason beside it. */
-export function Verdict({ ok, children, okLabel = 'Met', failLabel = 'Not met' }) {
+/**
+ * A yes/no verdict with the reason beside it. Met is green, not met is amber:
+ * the one place in the brand override where a result, not an action, carries
+ * colour. Both fills were measured at 6.4:1 and 6.0:1 against white text.
+ */
+export function Verdict({ ok, children, okLabel = 'Met', failLabel = 'Not met', severe = false }) {
+  const fill = ok ? statusSolid('On track') : statusSolid(severe ? 'Delayed' : 'At risk')
   return (
     <p className="flex flex-wrap items-center gap-2">
-      <span className={cn(
-        'inline-flex items-center rounded-brand border px-2 py-0.5 text-[14px] font-semibold',
-        ok ? 'border-sage-dark bg-sage-light text-text-muted' : 'border-transparent bg-action text-action-fg',
-      )}>
+      <span
+        className="inline-flex items-center rounded-brand border border-transparent px-2 py-0.5 text-[14px] font-semibold text-white"
+        style={{ background: fill }}
+      >
         {ok ? okLabel : failLabel}
       </span>
       <span className="text-[15px] text-text-main">{children}</span>

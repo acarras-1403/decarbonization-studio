@@ -9,6 +9,8 @@ import { useStudio } from '../lib/state.jsx'
 import { formatInteger, formatNumber, formatPercent, formatRate } from '../lib/format.js'
 import Card, { CardBody, CardHeader } from '../components/ui/Card.jsx'
 import { Empty, PageHead, SectionHead, Stat, Verdict } from '../components/ui/Section.jsx'
+import InfoPoint from '../components/ui/InfoPoint.jsx'
+import { NextStep } from '../components/Journey.jsx'
 import PathwayChart from '../components/charts/PathwayChart.jsx'
 import WedgeChart from '../components/charts/WedgeChart.jsx'
 import CoverageChart from '../components/charts/CoverageChart.jsx'
@@ -33,9 +35,14 @@ export default function Dashboard() {
   return (
     <>
       <PageHead title="Decarbonization dashboard">
-        {`Business as usual, the modelled pathway with the selected levers, and the SBTi target line, `
+        {'This is the answer: what your chosen levers actually deliver. The dashed line is where '
+          + 'Garment Corp ends up doing nothing; the granate line is your plan; the dotted line is '
+          + `the target. Switch bucket below to find where the plan holds and where it does not, `
           + `${COMPANY.baseYear} to ${COMPANY.targetYear}.`}
+        <InfoPoint term="bau" />
       </PageHead>
+
+      <NextStep from="/dashboard" />
 
       <div className="mb-5 flex flex-wrap items-center gap-2" role="group" aria-label="Bucket">
         {VIEWS.map((v) => (
@@ -64,9 +71,12 @@ export default function Dashboard() {
 
       {state.selected.length === 0 ? (
         <div className="mb-5">
-          <Empty title="No levers selected">
-            <p>The modelled pathway equals business as usual, so the gap below is the full distance to target.</p>
-            <Link to="/levers" className="mt-2 inline-block font-semibold">Open the lever library</Link>
+          <Empty title="There is no plan to show yet">
+            <p>
+              With nothing selected the modelled pathway sits exactly on business as usual, so the
+              gap below is the full distance to the target — the whole job, undone.
+            </p>
+            <Link to="/levers" className="mt-2 inline-block font-semibold">Go and choose levers</Link>
           </Empty>
         </div>
       ) : null}
@@ -125,7 +135,7 @@ export default function Dashboard() {
       </Card>
 
       <section className="mb-6">
-        <SectionHead title="Which lever types close the gap">
+        <SectionHead title={<>Which lever types close the gap<InfoPoint term="wedges" /></>}>
           Each band is one lever type's share of the reduction below business as usual. Click a band
           to open those levers.
         </SectionHead>

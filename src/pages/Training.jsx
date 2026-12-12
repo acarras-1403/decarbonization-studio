@@ -10,6 +10,8 @@ import { useStudio } from '../lib/state.jsx'
 import { formatInteger } from '../lib/format.js'
 import Card, { CardBody, CardHeader } from '../components/ui/Card.jsx'
 import { Empty, PageHead } from '../components/ui/Section.jsx'
+import InfoPoint from '../components/ui/InfoPoint.jsx'
+import { NextStep } from '../components/Journey.jsx'
 import { TypeBadge } from '../components/HotspotPanel.jsx'
 
 // Priority comes from the lever's time horizon; the earliest horizon among the
@@ -43,11 +45,16 @@ export default function Training() {
     return (
       <>
         <PageHead title="Training">
-          The training package needed to deliver the selected levers. Read-only.
+          Levers fail when nobody knows how to run them. This is the training your selected levers
+          would demand, grouped by who needs it.
         </PageHead>
-        <Empty title="No levers selected">
-          <p>Select levers and the training modules they require appear here, grouped by audience.</p>
-          <Link to="/levers" className="mt-2 inline-block font-semibold">Open the lever library</Link>
+        <NextStep from="/training" />
+        <Empty title="No training to plan yet">
+          <p>
+            Each lever carries the modules it depends on. Choose some levers and this page builds
+            the training package for them, grouped by audience.
+          </p>
+          <Link to="/levers" className="mt-2 inline-block font-semibold">Go and choose levers</Link>
         </Empty>
       </>
     )
@@ -56,11 +63,18 @@ export default function Training() {
   return (
     <>
       <PageHead title="Training">
-        {`${formatInteger(modules.length)} module${modules.length === 1 ? '' : 's'} across `
+        {'Levers fail when nobody knows how to run them. This is the training your selected levers '
+          + `demand: ${formatInteger(modules.length)} module`
+          + `${modules.length === 1 ? '' : 's'} across `
           + `${formatInteger(new Set(modules.map((m) => m.audience)).size)} audience`
-          + `${new Set(modules.map((m) => m.audience)).size === 1 ? '' : 's'}. `
-          + 'A module needed by several levers appears once, with every lever listed.'}
+          + `${new Set(modules.map((m) => m.audience)).size === 1 ? '' : 's'} — your buyers, your `
+          + 'designers, your Tier 1 and Tier 2 suppliers, the farms. Where several levers need the '
+          + 'same module it appears once, with every lever behind it listed. Priority follows the '
+          + 'earliest time horizon among those levers.'}
+        <InfoPoint term="horizon" />
       </PageHead>
+
+      <NextStep from="/training" />
 
       <Card className="mb-5">
         <CardBody>

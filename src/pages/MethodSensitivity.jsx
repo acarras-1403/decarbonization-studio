@@ -9,9 +9,12 @@ import { METHOD_EXPLANATION, METHOD_ITEMS } from '../data/methodItems.js'
 import { useStudio } from '../lib/state.jsx'
 import { methodMessage } from '../lib/engine.js'
 import { formatNumber, formatPercent, formatSigned } from '../lib/format.js'
+import { statusSolid } from '../lib/palette.js'
 import Card, { CardBody, CardHeader } from '../components/ui/Card.jsx'
 import Button from '../components/ui/Button.jsx'
 import { PageHead, SectionHead, Stat, Verdict } from '../components/ui/Section.jsx'
+import InfoPoint from '../components/ui/InfoPoint.jsx'
+import { NextStep } from '../components/Journey.jsx'
 import BridgeChart from '../components/charts/BridgeChart.jsx'
 
 function Meter({ value, threshold, above }) {
@@ -30,7 +33,7 @@ function Meter({ value, threshold, above }) {
       <div className="relative h-7 w-full rounded-brand border border-line bg-surface">
         <div
           className="absolute inset-y-0 left-0 rounded-l-brand"
-          style={{ width: pct(value), background: above ? 'var(--action)' : 'var(--accent)' }}
+          style={{ width: pct(value), background: above ? statusSolid('At risk') : 'var(--accent)' }}
         />
         <div
           className="absolute inset-y-0 w-0 border-l-2 border-dashed border-ink"
@@ -76,7 +79,20 @@ export default function MethodSensitivity() {
 
   return (
     <>
-      <PageHead title="Method sensitivity">{METHOD_EXPLANATION}</PageHead>
+      <PageHead title="Method sensitivity">
+        {'Not every change in a footprint is a real change. This section separates what Garment '
+          + 'Corp actually did from how it was measured. Switch an item on below and watch the '
+          + 'base year restate and every target move with it. Each one looks small on its own; '
+          + 'together they cross the 5% line where the SBTi requires a recalculation, which is '
+          + 'the point.'}
+        <InfoPoint term="restatement" />
+      </PageHead>
+
+      <NextStep from="/method-sensitivity" />
+
+      <p className="mb-5 max-w-prose rounded-brand border border-line bg-surface-alt px-4 py-3 text-[15px] text-text-main">
+        {METHOD_EXPLANATION}
+      </p>
 
       <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat
@@ -108,6 +124,7 @@ export default function MethodSensitivity() {
             ok={!sig.above}
             okLabel="Below threshold"
             failLabel="Above threshold"
+            severe
           >
             {sig.above
               ? 'Base year and targets must be recalculated.'
@@ -201,7 +218,7 @@ export default function MethodSensitivity() {
       </Card>
 
       <section className="mb-6">
-        <SectionHead title="Method change against physical change">
+        <SectionHead title={<>Method change against physical change<InfoPoint term="significance" /></>}>
           {`From the original ${COMPANY.baseYear} base, through the applied method items to the `
             + `restated base, then through physical change to the modelled ${COMPANY.targetYear}.`}
         </SectionHead>

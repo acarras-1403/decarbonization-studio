@@ -13,12 +13,12 @@ import { LEVERS } from '../data/levers.js'
 import { METHOD_ITEMS } from '../data/methodItems.js'
 import { TRAINING_MODULES, AUDIENCES } from '../data/training.js'
 import { HORIZONS } from '../data/levers.js'
-import { methodMessage } from '../lib/engine.js'
+import { methodMessage, statusOf } from '../lib/engine.js'
 import {
   formatCostPerTonne, formatDate, formatEuro, formatInteger, formatNumber,
   formatPercent, formatRate, formatSigned, formatYear,
 } from '../lib/format.js'
-import { HEX } from '../lib/palette.js'
+import { HEX, statusHex } from '../lib/palette.js'
 import {
   SOURCESANS3_REGULAR, SOURCESANS3_SEMIBOLD, SOURCESERIF4_SEMIBOLD,
 } from './fonts/embedded.js'
@@ -549,14 +549,22 @@ export async function buildReport(model) {
   if (!selected.length) {
     w.panel(['No levers selected.'])
   } else {
+    const moved = selected.filter((l) => statusOf(l, model.state.statuses) !== l.implementation.status)
+    if (moved.length) {
+      w.panel([`${moved.length} project${moved.length === 1 ? '' : 's'} were moved on the board `
+        + 'during this session. The statuses below are the ones in force when this report was '
+        + 'generated, not the library defaults.'])
+    }
     for (const l of selected) {
       const p = l.implementation
       const e = model.effectiveLevers[l.id]
       const r = model.levers[l.id]
+      const live = statusOf(l, model.state.statuses)
       w.space(42)
       w.subheading(p.project, 10.5)
       w.body(`${l.name} - ${l.type}`, { colour: HEX.sageDark, size: 8.2, gap: 1 })
-      w.body(`Owner ${p.owner}. Status ${p.status}. Risk level ${p.risk}. Starts ${e.startYear}. `
+      w.body(`Status ${live}`, { colour: statusHex(live), weight: 600, size: 8.5, gap: 1 })
+      w.body(`Owner ${p.owner}. Risk level ${p.risk}. Starts ${e.startYear}. `
         + `Yearly investment ${formatEuro(e.investment)}. Cost per tonne `
         + `${r.costPerTonne == null ? '-' : formatCostPerTonne(r.costPerTonne)}`
         + `${r.costPerTonne != null && r.costPerTonne < 0 ? ' (net saving)' : ''}.`,

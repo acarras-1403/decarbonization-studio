@@ -4,14 +4,18 @@
 > anything. Update it at every save point. Replace content — do not append.
 > History lives in git.
 
-**Session:** 1 — 10 December 2026
-**Last updated:** 10 December 2026
+**Session:** 2 — 12 December 2026
+**Last updated:** 12 December 2026
 **Live URL:** https://decarbonization-studio.netlify.app — Netlify project `decarbonization-studio` (ID `ab589a8b-b98e-4fc8-ab4c-576fad54eaef`)
 
 ## Current state
-The tool is built and complete. All eight views work, the PDF export produces
-the eleven spec sections, and every acceptance criterion in spec Section 13 has
-been verified against the running app.
+The tool is built and complete, and session 2 reworked the way it guides the
+visitor: the Overview is now a welcome and a seven-step process map, every view
+opens with a handoff to the next step, concepts carry ⓘ definitions, scope
+emissions are a donut, and Implementation is a draggable Kanban. All eight
+views work, the PDF export produces the eleven spec sections, and every
+acceptance criterion in spec Section 13 has been verified against the running
+app.
 
 Stack: React, Vite, Tailwind with the brand tokens (light mode only), the
 hand-written shadcn-style primitives in src/components/ui, hand-rolled SVG
@@ -27,6 +31,11 @@ charting library, no credentials anywhere.
   standalone and combined abatement, wedges, cost per tonne, supplier coverage,
   method significance and the bridge. 32 unit tests pass, covering spec
   Section 13 criteria 1–4.
+- `src/components/Journey.jsx` — the seven-step journey in one place: STEPS,
+  the per-view HANDOFF copy, the ProcessMap on the Overview and the Callout
+  that appears once the visitor has selected or edited something.
+- `src/data/glossary.js` + `src/components/ui/InfoPoint.jsx` — 25 plain-English
+  definitions behind the ⓘ points.
 - `src/pages/` — Overview, Inventory hotspots (drill-down, FLAG view, hotspot
   panel, scenario sliders), Levers, Prioritisation (editable table with
   validation, MACC), Decarbonization dashboard (pathway, wedges, supplier
@@ -39,22 +48,71 @@ loads, tables scroll inside their own box at tablet and phone width, and every
 piece of rendered text meets its WCAG contrast minimum.
 
 ## Last session
-Session 1 built the whole tool: First Session Setup, the reuse pass from LCA
-Studio, the data modules and engine with the Section 13 unit tests, the eight
-views and charts, and the PDF report. Fixed four defects found by driving the
-app: the inventory tree mislabelled node levels so an Area opened as a hotspot,
-years rendered as "2,050", the method table footer mixed the scenario into the
-method total, and three charts collided their end labels.
+Session 2 rebuilt the guidance layer to an agreed text proposal: welcome copy
+and a clickable seven-step process map on the Overview, the gap dashboard
+brought up onto the Overview, a "next step" handoff at the top of all eight
+views, guidance under every section heading, ⓘ definitions, a scope donut
+replacing the stacked bar, and a drag-and-drop Kanban for Implementation.
+Added a status colour palette. Fixed four defects found by driving the app:
+the FLAG band's in-arc label spilled onto white, column labels read "1
+projects", the Kanban columns stretched to 5,360px with one column holding 16
+of 25 cards, and the header crushed the tool name to a sliver on a phone.
 
 ## Remaining work
 - [ ] Builder review in the browser: the invented lever numbers, implementation
       statuses, risks, advice and training modules are Claude Code's, and spec
       Section 15 leaves them for the builder to check.
+- [ ] Deploy session 2 to Netlify. That spends deploy 2 of the 3 allowed, so it
+      needs the builder's go-ahead.
+- [ ] The spec is still v1.0 and now describes two things the build does not do
+      the same way (granate-only colour, no editable project management). Both
+      are recorded above as approved overrides; a spec bump would make them
+      official rather than a note in this file.
 - [ ] Merge `claude/ecstatic-sagan-c8raod` into main once reviewed. Pause
       automatic builds in the Netlify project first, or the merge spends a
       deploy.
 
 ## Build decisions
+- BUILDER OVERRIDE, session 2, approved in the chat: granate is no longer the
+  only non-neutral colour. Granate now means "this is clickable" and nothing
+  else; delivery status has its own palette — On track #2F6B40, At risk
+  #A14A06, Delayed #B3261E, Not started #6B6560. Every pair was measured before
+  it was used: 5.3–6.0:1 on the page background, 5.7–6.5:1 for white on the
+  fill. The tints behind the Kanban columns are 1.07:1 against the page, far
+  too pale to carry meaning alone, so a column always pairs its tint with a
+  solid header and a hairline, and every card repeats its status as a word.
+- BUILDER OVERRIDE, session 2, approved in the chat: spec Section 12 rules out
+  "editable project management", and the Kanban can now be dragged. It is
+  deliberately the narrowest form of that — a card's column, nothing else. No
+  dates, no dependencies, no assignees beyond the owner role. The status lives
+  in session state like every other edit (D2): "Reset board", "Reset all" and
+  closing the tab all restore the library statuses. The PDF prints the status
+  in force and says how many cards were moved.
+- Dragging does nothing on a touch screen, so every card also carries a
+  "Move to" select. That control is the status indicator as text, which is why
+  the card does not also repeat the status in a separate line.
+- A Kanban column scrolls inside itself (max 640px on wide screens) rather than
+  stretching the page. Without it the board ran to 5,360px and the three short
+  columns were empty tinted rectangles.
+- Session 2 rebalanced the invented implementation statuses from 16/1/1/7 to
+  8/6/4/7, derived consistently from each lever's control level and start year:
+  high control and an early start is On track, low control is At risk, a start
+  year already passed without high control is Delayed, 2027+ is Not started. At
+  16 of 25 in one column the board demonstrated nothing and the bold "At risk"
+  colour never appeared. These are invented figures under spec Section 15, not
+  Section 5 data.
+- The handoff to the next step sits at the TOP of each view, under the heading,
+  not at the foot — the builder asked for it there, and it means the path is
+  visible before a long scroll rather than after it.
+- Each handoff is worded for its own section rather than from a template. A
+  repeated "please go to X" across eight views reads as generated boilerplate,
+  which is the thing the copy is meant to avoid.
+- The process map reports what the data says about each step, not which views
+  have been visited. Nothing is stored between views, so a visit counter would
+  need state the tool deliberately does not keep.
+- The FLAG share is drawn as a darker inner band on the Scope 3 arc but carries
+  no label inside it: the band is 20px of radius and a horizontal "23.1%" spills
+  off it onto the page. The figure is stated twice in the list beside the chart.
 - Branch: session 1 committed to `claude/ecstatic-sagan-c8raod`, not main — the cloud harness restricts pushes to that branch without explicit permission. Side benefit: nothing triggers the linked Netlify build until the builder merges.
 - Percentage method items are applied additively against the original baseline (restated = original × (1 + Σ effects)). Only polyester carries two percentage items, and this keeps the restated base in exact agreement with the significance meter.
 - Significance is always measured against the original locked base, never the current one, so the meter does not move when a scenario is running. The method table footer reports the method effect alone; the scenario is physical change and belongs to the bridge.
@@ -67,6 +125,8 @@ method total, and three charts collided their end labels.
 - The two lever types past the fifth step of the categorical scale reuse a fill and carry a hatch, per the brand rule against inventing a sixth hue.
 
 ## Known issues
+- The live site is still session 1. Session 2 is built, tested and pushed to the
+  branch but not deployed.
 - Netlify free plan: 300 credits/month shared with two live sites, ~15 credits per production deploy. One of the three allowed deploys has been used.
 - The repo is linked to Netlify, so pushes to main can trigger builds. Builder: pause automatic builds in the Netlify project before merging this branch to main, or that merge spends a second deploy.
 - Session state is React state by design (D2), so a browser reload resets selections, the scenario and the restatements. Deep links open at defaults — that is intended, not a bug.
