@@ -45,6 +45,12 @@
   --st-atrisk: #A14A06;      --st-atrisk-soft: #FAECE0;
   --st-delayed: #B3261E;     --st-delayed-soft: #FBE9E7;
   --st-notstarted: #6B6560;  --st-notstarted-soft: #EFECE7;
+  /* The journey band on the Overview. Deeper than --surface-alt so the path
+     reads as a band of its own and not as another handoff box: 1.33:1 against
+     the page, 1.20:1 against sage light, and white cards lift off it at
+     1.45:1. Only granate (7.03:1) and ink (11.6:1) are set directly on it —
+     sage dark and warm grey fall under 4.5:1 here and are not used. */
+  --journey: #CFDAC2;
 }
 
 html { background: var(--body); }

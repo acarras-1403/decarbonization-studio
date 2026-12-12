@@ -4,12 +4,13 @@
 > anything. Update it at every save point. Replace content — do not append.
 > History lives in git.
 
-**Session:** 2 — 12 December 2026
+**Session:** 3 — 12 December 2026
 **Last updated:** 12 December 2026
 **Live URL:** https://decarbonization-studio.netlify.app — Netlify project `decarbonization-studio` (ID `ab589a8b-b98e-4fc8-ab4c-576fad54eaef`)
 
 ## Current state
-The tool is built and complete, and session 2 reworked the way it guides the
+The tool is built and complete. Session 3 cut the Overview back after the
+builder found it crowded; session 2 reworked the way the tool guides the
 visitor: the Overview is now a welcome and a seven-step process map, every view
 opens with a handoff to the next step, concepts carry ⓘ definitions, scope
 emissions are a donut, and Implementation is a draggable Kanban. All eight
@@ -48,6 +49,16 @@ loads, tables scroll inside their own box at tablet and phone width, and every
 piece of rendered text meets its WCAG contrast minimum.
 
 ## Last session
+Session 3 decluttered the Overview to the builder's direction: removed the
+gap-tile dashboard section, moved the target cards under the journey chart and
+made them open on click instead of showing everything, made the four
+commitments start closed, and set the seven steps on a band of their own split
+into "Plan" (steps 1-4) and "Implement" (steps 5-7), each with its own guidance
+sentence. The page is 2,996px instead of 4,310px. Dropped the handoff box from
+the Overview, since the journey band's first step goes to the same place.
+Fixed two defects: a double full stop in the target summaries, and badges that
+wrapped beside the title so a row of cards did not line up.
+
 Session 2 rebuilt the guidance layer to an agreed text proposal: welcome copy
 and a clickable seven-step process map on the Overview, the gap dashboard
 brought up onto the Overview, a "next step" handoff at the top of all eight
@@ -62,7 +73,7 @@ of 25 cards, and the header crushed the tool name to a sliver on a phone.
 - [ ] Builder review in the browser: the invented lever numbers, implementation
       statuses, risks, advice and training modules are Claude Code's, and spec
       Section 15 leaves them for the builder to check.
-- [ ] Deploy session 2 to Netlify. That spends deploy 2 of the 3 allowed, so it
+- [ ] Deploy sessions 2 and 3 to Netlify. That spends deploy 2 of the 3 allowed, so it
       needs the builder's go-ahead.
 - [ ] The spec is still v1.0 and now describes two things the build does not do
       the same way (granate-only colour, no editable project management). Both
@@ -73,6 +84,16 @@ of 25 cards, and the header crushed the tool name to a sliver on a phone.
       deploy.
 
 ## Build decisions
+- Session 3: the Overview no longer carries the gap tiles the builder asked for
+  in session 2. The verdict is not lost — each collapsed target card wears it
+  as a coloured badge ("Short by 8,880 tCO2e" in amber, "Met" in green), so the
+  page still answers "does this work?" without a section of its own.
+- Session 3: the journey band is #CFDAC2, a new --journey token deeper than
+  --surface-alt. Sage light would have read as another handoff box. Only
+  granate (7.03:1) and ink (11.6:1) are set directly on it; sage dark and warm
+  grey fall below 4.5:1 there and are not used on the band.
+- Session 3: a Disclosure's badge sits on its own row rather than wrapping
+  beside the title, so a row of cards with titles of different lengths lines up.
 - BUILDER OVERRIDE, session 2, approved in the chat: granate is no longer the
   only non-neutral colour. Granate now means "this is clickable" and nothing
   else; delivery status has its own palette — On track #2F6B40, At risk
@@ -125,8 +146,8 @@ of 25 cards, and the header crushed the tool name to a sliver on a phone.
 - The two lever types past the fifth step of the categorical scale reuse a fill and carry a hatch, per the brand rule against inventing a sixth hue.
 
 ## Known issues
-- The live site is still session 1. Session 2 is built, tested and pushed to the
-  branch but not deployed.
+- The live site is still session 1. Sessions 2 and 3 are built, tested and
+  pushed to the branch but not deployed.
 - Netlify free plan: 300 credits/month shared with two live sites, ~15 credits per production deploy. One of the three allowed deploys has been used.
 - The repo is linked to Netlify, so pushes to main can trigger builds. Builder: pause automatic builds in the Netlify project before merging this branch to main, or that merge spends a second deploy.
 - Session state is React state by design (D2), so a browser reload resets selections, the scenario and the restatements. Deep links open at defaults — that is intended, not a bug.

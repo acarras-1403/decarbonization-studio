@@ -22,6 +22,7 @@ export default {
         'action-fg': 'var(--action-fg)',
         line: 'var(--line)',
         accent: 'var(--accent)',
+        journey: 'var(--journey)',
       },
       fontFamily: {
         serif: ['"Source Serif 4"', 'Georgia', 'serif'],

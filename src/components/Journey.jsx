@@ -134,14 +134,55 @@ export function NextStep({ from }) {
   )
 }
 
+/** The journey splits in two: decide the strategy, then run it. */
+export const PHASES = [
+  {
+    id: 'plan',
+    label: 'Plan',
+    range: 'Steps 1 to 4',
+    blurb: 'Decide what Garment Corp will do and prove it reaches the 2032 targets. Work across '
+      + 'these four in order — each one feeds the next.',
+    steps: STEPS.slice(0, 4),
+  },
+  {
+    id: 'implement',
+    label: 'Implement',
+    range: 'Steps 5 to 7',
+    blurb: 'Turn the plan into something a business can run: who owns each project, what people '
+      + 'must learn, and how much of any future change would be real rather than better '
+      + 'measurement.',
+    steps: STEPS.slice(4),
+  },
+]
+
 /**
- * The process map on the Overview: one clickable box per step, in order, each
- * reporting where it stands. `states` maps a step path to a short status line.
+ * The process map on the Overview: one clickable box per step, grouped into
+ * the two phases and set on a band of its own so the path reads as the
+ * backbone of the page. `states` maps a step path to a short status line.
  */
 export function ProcessMap({ states = {} }) {
   return (
+    <div className="rounded-brand border border-sage-dark bg-journey px-4 py-5 sm:px-5">
+      {PHASES.map((phase, i) => (
+        <section key={phase.id} className={i ? 'mt-6 border-t border-sage-dark pt-5' : ''}>
+          <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h3 className="font-serif text-[20px] font-semibold text-action">{phase.label}</h3>
+            <span className="rounded-brand border border-action px-2 py-0.5 text-[13px] font-semibold text-action">
+              {phase.range}
+            </span>
+          </div>
+          <p className="mb-3.5 max-w-prose text-[14.5px] leading-snug text-ink">{phase.blurb}</p>
+          <StepGrid steps={phase.steps} states={states} />
+        </section>
+      ))}
+    </div>
+  )
+}
+
+function StepGrid({ steps, states }) {
+  return (
     <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      {STEPS.map((step) => {
+      {steps.map((step) => {
         const state = states[step.to]
         const done = Boolean(state?.done)
         return (
