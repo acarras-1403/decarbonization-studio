@@ -73,8 +73,6 @@ of 25 cards, and the header crushed the tool name to a sliver on a phone.
 - [ ] Builder review in the browser: the invented lever numbers, implementation
       statuses, risks, advice and training modules are Claude Code's, and spec
       Section 15 leaves them for the builder to check.
-- [ ] Deploy sessions 2 and 3 to Netlify. That spends deploy 2 of the 3 allowed, so it
-      needs the builder's go-ahead.
 - [ ] The spec is still v1.0 and now describes two things the build does not do
       the same way (granate-only colour, no editable project management). Both
       are recorded above as approved overrides; a spec bump would make them
@@ -88,6 +86,10 @@ of 25 cards, and the header crushed the tool name to a sliver on a phone.
   in session 2. The verdict is not lost — each collapsed target card wears it
   as a coloured badge ("Short by 8,880 tCO2e" in amber, "Met" in green), so the
   page still answers "does this work?" without a section of its own.
+- Session 3: a phase of fewer than four steps is centred by moving the step
+  grid to eight columns, each box spanning two, so three boxes start at column
+  two and sit on whole columns with one empty column either side. Measured at
+  161.3px of band on each side.
 - Session 3: the journey band is #CFDAC2, a new --journey token deeper than
   --surface-alt. Sage light would have read as another handoff box. Only
   granate (7.03:1) and ink (11.6:1) are set directly on it; sage dark and warm
@@ -146,9 +148,7 @@ of 25 cards, and the header crushed the tool name to a sliver on a phone.
 - The two lever types past the fifth step of the categorical scale reuse a fill and carry a hatch, per the brand rule against inventing a sixth hue.
 
 ## Known issues
-- The live site is still session 1. Sessions 2 and 3 are built, tested and
-  pushed to the branch but not deployed.
-- Netlify free plan: 300 credits/month shared with two live sites, ~15 credits per production deploy. One of the three allowed deploys has been used.
+- Netlify free plan: 300 credits/month shared with two live sites, ~15 credits per production deploy. TWO of the three allowed deploys have been used (session 1, and sessions 2+3 together on 12 December, deploy id 6b1d11b29938044674cf8c3c). One deploy remains.
 - The repo is linked to Netlify, so pushes to main can trigger builds. Builder: pause automatic builds in the Netlify project before merging this branch to main, or that merge spends a second deploy.
 - Session state is React state by design (D2), so a browser reload resets selections, the scenario and the restatements. Deep links open at defaults — that is intended, not a bug.
 
