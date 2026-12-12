@@ -13,8 +13,9 @@ import { editedFields } from '../lib/engine.js'
 import { formatCostPerTonne, formatEuro, formatInteger, formatNumber, formatPercent } from '../lib/format.js'
 import Card, { CardBody, CardHeader } from '../components/ui/Card.jsx'
 import Button from '../components/ui/Button.jsx'
-import { PageHead, SectionHead, Stat } from '../components/ui/Section.jsx'
+import { Empty, PageHead, SectionHead, Stat } from '../components/ui/Section.jsx'
 import InfoPoint from '../components/ui/InfoPoint.jsx'
+import Explainer from '../components/ui/Explainer.jsx'
 import { Callout, NextStep } from '../components/Journey.jsx'
 import MaccChart from '../components/charts/MaccChart.jsx'
 
@@ -212,11 +213,16 @@ export default function Prioritisation() {
   return (
     <>
       <PageHead title="Prioritisation">
-        {'These inputs are the strategy. Every reduction, start year, investment and saving in the '
-          + 'table below feeds the pathway, the gap, the cost curve and the PDF. They arrive '
-          + 'pre-filled with plausible figures — change any of them and watch the curve move. '
-          + 'Edited cells carry a marker, and nothing is saved, so experiment freely.'}
+        These inputs are the strategy. Change any of them and watch the curve move.
         <InfoPoint term="costPerTonne" />
+        <Explainer className="mt-2">
+          <p>
+            {'Every reduction, start year, investment and saving in the table below feeds the '
+              + 'pathway, the gap, the cost curve and the PDF. They arrive pre-filled with '
+              + 'plausible figures, so nothing here is a measurement — it is an argument you '
+              + 'build. Edited cells carry a marker, and nothing is saved, so experiment freely.'}
+          </p>
+        </Explainer>
       </PageHead>
 
       <NextStep from="/prioritisation" />
@@ -228,25 +234,82 @@ export default function Prioritisation() {
               + 'then come back and set the numbers behind each one.'}
           </p>
         </Callout>
-      ) : editedTotal ? (
-        <Callout title="Your inputs are in." to="/dashboard" cta="Open the dashboard">
+      ) : null}
+
+      <section className="mb-7">
+        <SectionHead title={<>Your cost curve<InfoPoint term="macc" /></>}>
+          What your choices cost, cheapest first. Click any bar to open that lever.
+        </SectionHead>
+
+        <Explainer className="mb-3" label="What does this curve mean?">
           <p>
-            {`You have changed ${formatInteger(editedTotal)} figure`
-              + `${editedTotal === 1 ? '' : 's'} across `
-              + `${formatInteger(editedLeverCount)} lever`
-              + `${editedLeverCount === 1 ? '' : 's'}. Now go and see what they add up to against `
-              + 'the 2032 targets — the dashboard reads straight off this table.'}
+            {'Every selected lever is one bar: its width is the tCO2e it would avoid in 2032, its '
+              + 'height is what each of those tonnes costs. Anything below the zero line saves '
+              + 'more than it costs, so it is worth doing whether or not there is a target.'}
           </p>
-        </Callout>
-      ) : (
-        <Callout title="Defaults are in place." to="/dashboard" cta="See them modelled">
           <p>
-            {'Every figure below is a starting assumption, not a measurement. Change the ones you '
-              + 'would argue with — the reduction rate and the start year move the pathway most — '
-              + 'or go straight to the dashboard and see where the defaults land.'}
+            <span className="font-semibold">One thing it does not show.</span>
+            {' The widths do not add up. Each bar is that lever running on its own, which is the '
+              + 'only fair way to compare costs between them. Two levers acting on the same '
+              + 'emissions overlap, so the portfolio delivers less than the sum of the widths — '
+              + 'the dashboard uses the combined figure, and so does the gap.'}
+            <InfoPoint term="standalone" />
           </p>
-        </Callout>
-      )}
+        </Explainer>
+
+        <div className="mb-3 rounded-brand border border-granate bg-sage-light">
+          <div className="border-l-4 border-granate px-4 py-3">
+            <p className="font-serif text-[17px] font-semibold text-action">
+              Model the table below to change this curve.
+            </p>
+            <p className="mt-1 max-w-prose text-[15px] text-text-main">
+              A deeper cut widens a bar, a higher investment pushes it up, a saving pushes it
+              below the line.
+            </p>
+            <button
+              type="button"
+              onClick={() => document.getElementById('lever-inputs')?.scrollIntoView({
+                behavior: 'smooth', block: 'start',
+              })}
+              className="mt-2.5 inline-flex min-h-[40px] items-center gap-2 rounded-brand bg-action px-4 py-1.5 font-semibold text-action-fg hover:bg-action-hover"
+            >
+              Go to the inputs table
+              <span aria-hidden="true">&darr;</span>
+            </button>
+          </div>
+        </div>
+
+        <Card>
+          <CardHeader className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-[15px] text-text-meta">
+              {`${formatInteger(maccBars.length)} lever${maccBars.length === 1 ? '' : 's'} on the curve`}
+              {editedTotal
+                ? ` — redrawn from ${formatInteger(editedTotal)} figure`
+                  + `${editedTotal === 1 ? '' : 's'} you changed on `
+                  + `${formatInteger(editedLeverCount)} lever${editedLeverCount === 1 ? '' : 's'}`
+                : ''}
+            </p>
+            <label className="inline-flex cursor-pointer items-center gap-2 text-[15px]">
+              <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} />
+              Show all levers, unselected ones in grey
+            </label>
+          </CardHeader>
+          <CardBody>
+            {maccBars.length ? (
+              <MaccChart bars={maccBars} onPick={(b) => navigate(`/levers?lever=${b.id}`)} />
+            ) : (
+              <Empty title="No curve to draw yet">
+                <p>
+                  A bar needs a selected lever that avoids something and has a cost. Select some
+                  levers, or tick &ldquo;Show all levers&rdquo; above to see the whole library in
+                  grey and judge what you are leaving out.
+                </p>
+              </Empty>
+            )}
+          </CardBody>
+        </Card>
+
+      </section>
 
       <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat
@@ -295,8 +358,14 @@ export default function Prioritisation() {
         </CardBody>
       </Card>
 
-      <Card className="mb-6">
-        <CardHeader><h3 className="text-[19px]">Lever inputs and results</h3></CardHeader>
+      <Card className="mb-6 scroll-mt-4" id="lever-inputs">
+        <CardHeader>
+          <h3 className="text-[19px]">Lever inputs and results</h3>
+          <p className="mt-1 max-w-prose text-[15px] text-text-meta">
+            These are the inputs behind the curve above. Edited cells carry a marker, and nothing
+            is saved after the tab closes.
+          </p>
+        </CardHeader>
         <CardBody className="overflow-x-auto px-0 py-0">
           <table className="w-full min-w-[1180px] text-[14px]">
             <caption className="sr-only">Lever inputs, abatement and cost per tonne</caption>
@@ -416,30 +485,6 @@ export default function Prioritisation() {
           </table>
         </CardBody>
       </Card>
-
-      <section>
-        <SectionHead title={<>Marginal abatement cost curve<InfoPoint term="macc" /></>}>
-          Read this before you argue about budget. Bar width is the tCO2e avoided per year in 2032
-          if the lever ran on its own; bar height is what each of those tonnes costs. Everything
-          below the zero line pays for itself, so it should be done whether or not there is a
-          target. Click a bar to open that lever.
-          <InfoPoint term="standalone" />
-        </SectionHead>
-        <Card>
-          <CardHeader className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[15px] text-text-meta">
-              {`${formatInteger(maccBars.length)} lever${maccBars.length === 1 ? '' : 's'} on the curve`}
-            </p>
-            <label className="inline-flex cursor-pointer items-center gap-2 text-[15px]">
-              <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} />
-              Show all levers, unselected ones in grey
-            </label>
-          </CardHeader>
-          <CardBody>
-            <MaccChart bars={maccBars} onPick={(b) => navigate(`/levers?lever=${b.id}`)} />
-          </CardBody>
-        </Card>
-      </section>
     </>
   )
 }

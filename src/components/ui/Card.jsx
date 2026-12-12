@@ -1,12 +1,17 @@
 import { cn } from '../../lib/cn.js'
 
-export default function Card({ as: Tag = 'div', className, children, tone = 'plain' }) {
+// Anything else passed in reaches the element, so a card can carry an id or an
+// aria attribute without a wrapper around it.
+export default function Card({ as: Tag = 'div', className, children, tone = 'plain', ...rest }) {
   return (
-    <Tag className={cn(
-      'rounded-brand border border-line',
-      tone === 'alt' ? 'bg-surface-alt' : 'bg-surface',
-      className,
-    )}>
+    <Tag
+      className={cn(
+        'rounded-brand border border-line',
+        tone === 'alt' ? 'bg-surface-alt' : 'bg-surface',
+        className,
+      )}
+      {...rest}
+    >
       {children}
     </Tag>
   )

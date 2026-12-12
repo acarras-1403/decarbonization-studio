@@ -4,12 +4,15 @@
 > anything. Update it at every save point. Replace content — do not append.
 > History lives in git.
 
-**Session:** 4 — 12 December 2026
+**Session:** 5 — 12 December 2026
 **Last updated:** 12 December 2026
 **Live URL:** https://decarbonization-studio.netlify.app — Netlify project `decarbonization-studio` (ID `ab589a8b-b98e-4fc8-ab4c-576fad54eaef`)
 
 ## Current state
-The tool is built and complete. Session 4 added the reasoning behind every
+The tool is built and complete. Session 5 moved the cost curve to the top of
+Prioritisation and cut the standing text on every view: each page now opens
+with one or two sentences, and the full explanation sits behind a closed
+"What does this mean?" control. Session 4 added the reasoning behind every
 verdict: each one now says why the number came out that way and what would
 change it, with recommendations computed from the model rather than written as
 copy. Session 3 cut the Overview back after the
@@ -52,6 +55,20 @@ loads, tables scroll inside their own box at tablet and phone width, and every
 piece of rendered text meets its WCAG contrast minimum.
 
 ## Last session
+Session 5 did two things the builder asked for. First, the marginal abatement
+cost curve now leads Prioritisation instead of closing it, with a granate
+instruction box ("Model the table below to change this curve") and a button
+that scrolls to the inputs table. Second, less text on screen: a new
+`Explainer` (src/components/ui/Explainer.jsx) holds the long explanation on
+every view behind a closed "What does this mean?" control, including the "Why
+this is the answer" paragraph inside every diagnosis, so the verdict and its
+actions are what a reader meets first. Removed two boxes that duplicated the
+handoff above them on Prioritisation; the edited-figure count moved into the
+curve's header line. Fixed a legibility defect the move exposed: the MACC's
+"€0 per tCO2e" label was drawn inside the plot, where it crossed the bars and
+was clipped at the right edge — on screen and in the PDF it is now a caption
+under the chart.
+
 Session 4 added a diagnosis to every verdict in the tool — the three target
 buckets and the total, supplier coverage, the FLAG requirement and the
 significance threshold — on the Overview, the dashboard, method sensitivity
@@ -97,6 +114,14 @@ of 25 cards, and the header crushed the tool name to a sliver on a phone.
       deploy.
 
 ## Build decisions
+- Session 5: the explanation disclosures are closed by default and never hold
+  the verdict, only the reasoning. Everything a reader must see without
+  clicking — the badge, the gap figure, the recommended actions — stays on the
+  page. Contrast was re-measured with every disclosure on the eight views
+  forced open: no failures.
+- Session 5: the PDF keeps every explanation in full. A report is read once and
+  cannot be clicked, so the "less text" rule is a screen rule, not a document
+  rule.
 - Session 3: the Overview no longer carries the gap tiles the builder asked for
   in session 2. The verdict is not lost — each collapsed target card wears it
   as a coloured badge ("Short by 8,880 tCO2e" in amber, "Met" in green), so the

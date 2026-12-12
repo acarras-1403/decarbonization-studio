@@ -10,6 +10,7 @@ import { buildTree, descendPath, isLeaf, nodeAt, trail } from '../lib/tree.js'
 import { treemap } from '../components/charts/scales.js'
 import { formatInteger, formatNumber, formatPercent } from '../lib/format.js'
 import Card, { CardBody, CardHeader } from '../components/ui/Card.jsx'
+import Explainer from '../components/ui/Explainer.jsx'
 import Button from '../components/ui/Button.jsx'
 import { PageHead, SectionHead } from '../components/ui/Section.jsx'
 import InfoPoint from '../components/ui/InfoPoint.jsx'
@@ -63,10 +64,16 @@ export default function Inventory() {
           </span>
         )}
       >
-        {'This is your baseline — the base year footprint, as reported, locked. Click any block to '
-          + 'go a level deeper: total, scope, category, area, then a single hotspot. Open a hotspot '
-          + 'and you will see the levers that act on it, and you can select them from right there.'}
+        This is your baseline — the base year footprint, as reported, locked.
         <InfoPoint term="scope3" />
+        <Explainer className="mt-2">
+          <p>
+            {'Click any block to go a level deeper: total, scope, category, area, then a single '
+              + 'hotspot. Open a hotspot and you will see the levers that act on it, and you can '
+              + 'select them from right there. Nothing on this page is editable — the base year '
+              + 'only moves when you restate it in Method sensitivity.'}
+          </p>
+        </Explainer>
       </PageHead>
 
       <NextStep from="/inventory" />

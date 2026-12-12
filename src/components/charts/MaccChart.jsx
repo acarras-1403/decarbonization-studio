@@ -84,9 +84,6 @@ export default function MaccChart({ bars, height = 340, onPick }) {
           )
         })}
         <line x1={plot.x} x2={plot.x + plot.w} y1={zero} y2={zero} stroke="var(--ink)" strokeWidth="1.2" />
-        <text x={plot.x + plot.w} y={zero - 5} textAnchor="end" fontSize="10.5" fill="var(--text-meta)">
-          €0 per tCO2e — below this line the lever saves money
-        </text>
         <line x1={plot.x} x2={plot.x} y1={plot.y} y2={plot.y + plot.h} stroke="var(--line)" />
         <text x={14} y={plot.y + plot.h / 2} fontSize="11" fill="var(--text-meta)" textAnchor="middle" transform={`rotate(-90 14 ${plot.y + plot.h / 2})`}>
           € per tCO2e
@@ -107,6 +104,9 @@ export default function MaccChart({ bars, height = 340, onPick }) {
           </text>
         )}
       </svg>
+      <p className="mt-2 text-[12.5px] text-text-muted">
+        The heavy horizontal line is €0 per tCO2e — bars below it are net savings.
+      </p>
       <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5">
         {types.map((type) => (
           <LegendItem key={type} colour={typeFill(type)} shape="rect" pattern={typePattern(type)}>{type}</LegendItem>

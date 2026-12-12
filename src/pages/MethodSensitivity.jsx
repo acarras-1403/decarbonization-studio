@@ -11,6 +11,7 @@ import { methodMessage } from '../lib/engine.js'
 import { formatNumber, formatPercent, formatSigned } from '../lib/format.js'
 import { statusSolid } from '../lib/palette.js'
 import Card, { CardBody, CardHeader } from '../components/ui/Card.jsx'
+import Explainer from '../components/ui/Explainer.jsx'
 import Button from '../components/ui/Button.jsx'
 import { PageHead, SectionHead, Stat, Verdict } from '../components/ui/Section.jsx'
 import InfoPoint from '../components/ui/InfoPoint.jsx'
@@ -81,19 +82,25 @@ export default function MethodSensitivity() {
   return (
     <>
       <PageHead title="Method sensitivity">
-        {'Not every change in a footprint is a real change. This section separates what Garment '
-          + 'Corp actually did from how it was measured. Switch an item on below and watch the '
-          + 'base year restate and every target move with it. Each one looks small on its own; '
-          + 'together they cross the 5% line where the SBTi requires a recalculation, which is '
-          + 'the point.'}
+        {'Not every change in a footprint is a real change. Switch an item on below and watch '
+          + 'the base year restate and every target move with it.'}
         <InfoPoint term="restatement" />
+        <Explainer className="mt-2">
+          <p>
+            {'This section separates what Garment Corp actually did from how it was measured. A '
+              + 'method change moves the number without a tonne of emissions changing hands, so '
+              + 'the base year has to be restated rather than counted as progress. Each item '
+              + 'looks small on its own; together they cross the 5% line where the SBTi requires '
+              + 'a recalculation, which is the point.'}
+          </p>
+        </Explainer>
       </PageHead>
 
       <NextStep from="/method-sensitivity" />
 
-      <p className="mb-5 max-w-prose rounded-brand border border-line bg-surface-alt px-4 py-3 text-[15px] text-text-main">
-        {METHOD_EXPLANATION}
-      </p>
+      <Explainer className="mb-5" tone="boxed" label="Why a restatement is not progress">
+        <p>{METHOD_EXPLANATION}</p>
+      </Explainer>
 
       <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat

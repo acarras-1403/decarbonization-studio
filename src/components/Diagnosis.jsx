@@ -5,6 +5,7 @@
 
 import { Link } from 'react-router-dom'
 import { statusSoft, statusSolid } from '../lib/palette.js'
+import Explainer from './ui/Explainer.jsx'
 
 function Action({ action, tone }) {
   return (
@@ -48,13 +49,12 @@ export default function Diagnosis({
           >
             {diagnosis.met ? okLabel : failLabel}
           </span>
-          <span className="text-[13px] font-semibold uppercase tracking-wide text-text-main">
-            Why this is the answer
-          </span>
         </p>
-        <p className="mt-1.5 max-w-prose text-[15.5px] leading-relaxed text-text-main">
-          {diagnosis.why}
-        </p>
+        {/* The reasoning is one click away rather than on the page: the verdict
+            and the actions are what a reader needs first. */}
+        <Explainer className="mt-1" label="Why this is the answer">
+          <p className="text-[15.5px] leading-relaxed">{diagnosis.why}</p>
+        </Explainer>
 
         {diagnosis.actions?.length ? (
           <>
@@ -86,13 +86,10 @@ export function Requirement({ requirement }) {
       style={{ borderColor: tone }}
     >
       <div className="px-4 py-3.5">
-        <p className="text-[13px] font-semibold uppercase tracking-wide text-text-main">
-          Why this applies
-        </p>
-        <p className="mt-1.5 max-w-prose text-[15.5px] leading-relaxed text-text-main">
-          {requirement.why}
-        </p>
-        <p className="mt-3.5 border-t border-line pt-3 text-[13px] font-semibold uppercase tracking-wide text-text-main">
+        <Explainer label="Why this applies">
+          <p className="text-[15.5px] leading-relaxed">{requirement.why}</p>
+        </Explainer>
+        <p className="mt-3 border-t border-line pt-3 text-[13px] font-semibold uppercase tracking-wide text-text-main">
           What it obliges you to do
         </p>
         <ul className="mt-2">

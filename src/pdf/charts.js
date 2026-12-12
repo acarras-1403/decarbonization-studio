@@ -165,11 +165,14 @@ export function drawMacc(doc, w, { bars, format }) {
   doc.line(left, zero, left + width, zero)
   doc.setFontSize(6.2)
   doc.setTextColor(HEX.warmGrey)
-  doc.text('EUR 0 per tCO2e - below this line the lever saves money', left + width, zero - 1.4, { align: 'right' })
   doc.text('EUR per tCO2e', w.left, top - 1.5)
   doc.text(
     `Cumulative abatement in 2032: ${format(totalWidth)} tCO2e per year`,
     left + width, top + height + 4, { align: 'right' },
+  )
+  doc.text(
+    'The heavy line is EUR 0 per tCO2e: a bar below it saves money, a bar above it costs money.',
+    w.left, top + height + 4,
   )
   w.y = top + height + 8
 }

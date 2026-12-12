@@ -9,6 +9,7 @@ import { HORIZONS, LEVERS } from '../data/levers.js'
 import { useStudio } from '../lib/state.jsx'
 import { formatInteger } from '../lib/format.js'
 import Card, { CardBody, CardHeader } from '../components/ui/Card.jsx'
+import Explainer from '../components/ui/Explainer.jsx'
 import { Empty, PageHead } from '../components/ui/Section.jsx'
 import InfoPoint from '../components/ui/InfoPoint.jsx'
 import { NextStep } from '../components/Journey.jsx'
@@ -63,15 +64,20 @@ export default function Training() {
   return (
     <>
       <PageHead title="Training">
-        {'Levers fail when nobody knows how to run them. This is the training your selected levers '
-          + `demand: ${formatInteger(modules.length)} module`
+        {'Levers fail when nobody knows how to run them. This is the training your selected '
+          + `levers demand: ${formatInteger(modules.length)} module`
           + `${modules.length === 1 ? '' : 's'} across `
           + `${formatInteger(new Set(modules.map((m) => m.audience)).size)} audience`
-          + `${new Set(modules.map((m) => m.audience)).size === 1 ? '' : 's'} — your buyers, your `
-          + 'designers, your Tier 1 and Tier 2 suppliers, the farms. Where several levers need the '
-          + 'same module it appears once, with every lever behind it listed. Priority follows the '
-          + 'earliest time horizon among those levers.'}
+          + `${new Set(modules.map((m) => m.audience)).size === 1 ? '' : 's'}.`}
         <InfoPoint term="horizon" />
+        <Explainer className="mt-2">
+          <p>
+            {'The audiences are your buyers, your designers, your Tier 1 and Tier 2 suppliers and '
+              + 'the farms. Where several levers need the same module it appears once, with every '
+              + 'lever behind it listed, and priority follows the earliest time horizon among '
+              + 'those levers.'}
+          </p>
+        </Explainer>
       </PageHead>
 
       <NextStep from="/training" />

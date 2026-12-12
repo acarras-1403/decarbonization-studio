@@ -22,6 +22,7 @@ import {
 } from '../lib/format.js'
 import { statusSolid } from '../lib/palette.js'
 import Card, { CardBody } from '../components/ui/Card.jsx'
+import Explainer from '../components/ui/Explainer.jsx'
 import Disclosure from '../components/ui/Disclosure.jsx'
 import { PageHead, SectionHead, Stat, Verdict } from '../components/ui/Section.jsx'
 import InfoPoint from '../components/ui/InfoPoint.jsx'
@@ -111,9 +112,15 @@ export default function Overview() {
         )}
       >
         {`This is the whole path from ${COMPANY.name}'s ${formatNumber(model.original.total)} tCO2e `
-          + 'footprint to a modelled 2032 strategy. Please go through the steps below in order — '
-          + 'each one feeds the next, and the menu on the left is the same path. '
-          + `${COMPANY.name} is a ${COMPANY.descriptor}; every figure in here is fictional.`}
+          + 'footprint to a modelled 2032 strategy. Please go through the steps below in order.'}
+        <Explainer className="mt-2">
+          <p>
+            {'Each step feeds the next, and the menu on the left is the same path, so you can '
+              + 'come back to any of them. Nothing is saved: closing the tab discards every edit '
+              + `and restores the defaults. ${COMPANY.name} is a ${COMPANY.descriptor}; every `
+              + 'figure in here is fictional.'}
+          </p>
+        </Explainer>
       </PageHead>
 
       <section>
@@ -126,10 +133,17 @@ export default function Overview() {
 
       <section className="mt-9">
         <SectionHead title={<>Journey to 2032<InfoPoint term="linearContraction" /></>}>
-          {'Revenue climbs while every target line falls. That widening gap is the whole intensity '
-            + 'challenge: emissions per million euros has to drop far faster than emissions '
-            + `themselves. Revenue grows ${formatPercent(model.state.growth * 100)} a year here.`}
+          Revenue climbs while every target line falls.
         </SectionHead>
+        <Explainer className="mb-3" label="Why that gap matters">
+          <p>
+            {'That widening gap is the whole intensity challenge: emissions per million euros has '
+              + 'to drop far faster than emissions themselves, because the business is growing '
+              + `underneath them. Revenue grows ${formatPercent(model.state.growth * 100)} a year `
+              + 'in this model, and each target line falls by a fixed share of the 2024 base every '
+              + 'year to 2032.'}
+          </p>
+        </Explainer>
         <Card>
           <CardBody>
             <JourneyChart
@@ -212,11 +226,17 @@ export default function Overview() {
 
       <section className="mt-9">
         <SectionHead title="Where the emissions are today">
-          {`This is your baseline: ${COMPANY.baseYear}, as reported, locked. Nothing you do in this `
-            + 'tool changes it. Scope 1 and Scope 2 are the parts Garment Corp decides on its own, '
-            + 'and together they are under a sixteenth of the footprint.'}
+          {`This is your baseline: ${COMPANY.baseYear}, as reported, locked.`}
           <InfoPoint term="scope3" />
         </SectionHead>
+        <Explainer className="mb-3" label="What the donut is telling you">
+          <p>
+            {'Nothing you do in this tool changes these figures. Scope 1 and Scope 2 are the parts '
+              + 'Garment Corp decides on its own, and together they are under a sixteenth of the '
+              + 'footprint — which is why almost every lever in here points at someone else\'s '
+              + 'factory, farm or fleet.'}
+          </p>
+        </Explainer>
         <Card>
           <CardBody>
             <ScopeDonut
@@ -233,10 +253,16 @@ export default function Overview() {
 
       <section className="mt-9">
         <SectionHead title="Commitments that sit alongside the targets">
-          Three of these are required by the standard once FLAG crosses 20% of the footprint; the
-          net-zero line is text only, since long-term target setting is outside this tool. Open any
-          of them for the detail.
+          Open any of them for the detail.
         </SectionHead>
+        <Explainer className="mb-3" label="Why these four, and not others">
+          <p>
+            {'Three of them are required by the standard once FLAG crosses 20% of the footprint: '
+              + 'a FLAG target, no deforestation on the FLAG commodities, and supplier engagement '
+              + 'on Category 1. The net-zero line is text only, since long-term target setting '
+              + 'sits outside this tool.'}
+          </p>
+        </Explainer>
         <div className="grid gap-3 lg:grid-cols-2">
           <Disclosure
             title="FLAG check"

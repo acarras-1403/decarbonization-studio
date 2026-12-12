@@ -20,6 +20,7 @@ import { statusOf } from '../lib/engine.js'
 import { formatCostPerTonne, formatEuro, formatInteger } from '../lib/format.js'
 import { STATUSES, STATUS_MEANING, statusSoft, statusSolid } from '../lib/palette.js'
 import Card, { CardBody } from '../components/ui/Card.jsx'
+import Explainer from '../components/ui/Explainer.jsx'
 import Button from '../components/ui/Button.jsx'
 import { Empty, PageHead, SectionHead } from '../components/ui/Section.jsx'
 import InfoPoint from '../components/ui/InfoPoint.jsx'
@@ -183,9 +184,15 @@ export default function Implementation() {
     <>
       <PageHead title="Implementation">
         {`Every lever you selected is a project here — ${formatInteger(projects.length)} of them. `
-          + 'The column a card sits in is where that project stands today. Open a card for its '
-          + 'owner, the risks and what to do about them, and drag it to another column when its '
-          + 'standing changes. Owner roles only, no names; every status and risk is fictional.'}
+          + 'The column a card sits in is where that project stands today.'}
+        <Explainer className="mt-2">
+          <p>
+            {'Open a card for its owner, the risks and what to do about them, and drag it to '
+              + 'another column when its standing changes — on a touch screen use the "Move to" '
+              + 'menu on the card instead. The board is only a view of your selections: owner '
+              + 'roles only, no names, and every status and risk is fictional.'}
+          </p>
+        </Explainer>
       </PageHead>
 
       <NextStep from="/implementation" />

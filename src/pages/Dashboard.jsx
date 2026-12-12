@@ -8,6 +8,7 @@ import { BUCKETS, COMPANY, SUPPLIER_ENGAGEMENT } from '../data/company.js'
 import { useStudio } from '../lib/state.jsx'
 import { formatInteger, formatNumber, formatPercent, formatRate } from '../lib/format.js'
 import Card, { CardBody, CardHeader } from '../components/ui/Card.jsx'
+import Explainer from '../components/ui/Explainer.jsx'
 import { Empty, PageHead, SectionHead, Stat, Verdict } from '../components/ui/Section.jsx'
 import InfoPoint from '../components/ui/InfoPoint.jsx'
 import { NextStep } from '../components/Journey.jsx'
@@ -36,11 +37,18 @@ export default function Dashboard() {
   return (
     <>
       <PageHead title="Decarbonization dashboard">
-        {'This is the answer: what your chosen levers actually deliver. The dashed line is where '
-          + 'Garment Corp ends up doing nothing; the granate line is your plan; the dotted line is '
-          + `the target. Switch bucket below to find where the plan holds and where it does not, `
-          + `${COMPANY.baseYear} to ${COMPANY.targetYear}.`}
+        {'This is the answer: what your chosen levers actually deliver. Switch bucket below to '
+          + 'find where the plan holds and where it does not.'}
         <InfoPoint term="bau" />
+        <Explainer className="mt-2">
+          <p>
+            {'Every chart here reads one bucket at a time, '
+              + `${COMPANY.baseYear} to ${COMPANY.targetYear}. The dashed line is where Garment `
+              + 'Corp ends up doing nothing, the granate line is your plan, and the dotted line '
+              + 'is the target. Where the granate line finishes above the dotted one you have a '
+              + 'gap, and the diagnosis underneath each chart says what would close it.'}
+          </p>
+        </Explainer>
       </PageHead>
 
       <NextStep from="/dashboard" />

@@ -9,6 +9,7 @@ import { useStudio } from '../lib/state.jsx'
 import { formatCostPerTonne, formatInteger, formatNumber, formatPercent } from '../lib/format.js'
 import { typeFill, typePattern, typeText } from '../lib/palette.js'
 import Card, { CardBody, CardHeader } from '../components/ui/Card.jsx'
+import Explainer from '../components/ui/Explainer.jsx'
 import Button from '../components/ui/Button.jsx'
 import { PageHead } from '../components/ui/Section.jsx'
 import InfoPoint from '../components/ui/InfoPoint.jsx'
@@ -178,12 +179,17 @@ export default function Levers() {
           </span>
         )}
       >
-        {'The aim here is to choose what Garment Corp will actually do. '
-          + `${formatInteger(LEVERS.length)} levers, each tied to the hotspots it affects. Browse `
-          + 'them by hotspot to attack your biggest numbers first, or by type to see the shape of '
-          + 'the strategy. Nothing is committed: selecting a lever adds it to the model everywhere '
-          + 'at once, and every number behind it is editable in the next step.'}
+        {'The aim here is to choose what Garment Corp will actually do: '
+          + `${formatInteger(LEVERS.length)} levers, each tied to the hotspots it affects.`}
         <InfoPoint term="lever" />
+        <Explainer className="mt-2">
+          <p>
+            {'Browse them by hotspot to attack your biggest numbers first, or by type to see the '
+              + 'shape of the strategy. Nothing is committed: selecting a lever adds it to the '
+              + 'model everywhere at once, and every number behind it is editable in the next '
+              + 'step.'}
+          </p>
+        </Explainer>
       </PageHead>
 
       <NextStep from="/levers" />
