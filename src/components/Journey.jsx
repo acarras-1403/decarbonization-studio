@@ -172,25 +172,37 @@ export function ProcessMap({ states = {} }) {
             </span>
           </div>
           <p className="mb-3.5 max-w-prose text-[14.5px] leading-snug text-ink">{phase.blurb}</p>
-          <StepGrid steps={phase.steps} states={states} />
+          <StepGrid steps={phase.steps} states={states} centred={phase.steps.length < 4} />
         </section>
       ))}
     </div>
   )
 }
 
-function StepGrid({ steps, states }) {
+/**
+ * Eight columns rather than four, so a phase of three boxes can be centred on
+ * a whole column: each box spans two, and a short phase starts at column two,
+ * leaving one empty column either side. The boxes stay the same width as the
+ * four-box phase above them.
+ */
+function StepGrid({ steps, states, centred }) {
   return (
-    <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      {steps.map((step) => {
+    <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-8">
+      {steps.map((step, i) => {
         const state = states[step.to]
         const done = Boolean(state?.done)
         return (
-          <li key={step.to} className="contents">
+          <li
+            key={step.to}
+            className={[
+              'flex xl:col-span-2',
+              centred && i === 0 ? 'xl:col-start-2' : '',
+            ].join(' ')}
+          >
             <Link
               to={step.to}
               className={[
-                'group flex h-full flex-col rounded-brand border bg-surface px-4 py-3.5 no-underline',
+                'group flex h-full w-full flex-col rounded-brand border bg-surface px-4 py-3.5 no-underline',
                 'hover:border-action hover:bg-sage-light',
                 done ? 'border-granate' : 'border-line',
               ].join(' ')}
