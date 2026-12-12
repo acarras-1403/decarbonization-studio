@@ -198,7 +198,7 @@ of 25 cards, and the header crushed the tool name to a sliver on a phone.
 - The two lever types past the fifth step of the categorical scale reuse a fill and carry a hatch, per the brand rule against inventing a sixth hue.
 
 ## Known issues
-- Netlify free plan: 300 credits/month shared with two live sites, ~15 credits per production deploy. TWO of the three allowed deploys have been used (session 1, and sessions 2+3 together on 12 December, deploy id 6b1d11b29938044674cf8c3c). ALL THREE allowed deploys are now spent: session 1; sessions 2+3 (6b1d11b29938044674cf8c3c); session 4 (6b1d152ea8f105c3574bc786, 12 December). The live site is current with the branch. Any further deploy goes beyond the budget in CLAUDE.md and needs the builder's decision.
+- Netlify free plan: 300 credits/month shared with two live sites, ~15 credits per production deploy. TWO of the three allowed deploys have been used (session 1, and sessions 2+3 together on 12 December, deploy id 6b1d11b29938044674cf8c3c). FOUR deploys have now been made, one past the three in CLAUDE.md: session 1; sessions 2+3 (6b1d11b29938044674cf8c3c); session 4 (6b1d152ea8f105c3574bc786); session 5 (6b1d1b161a90dc26eef895a3, 12 December), which the builder authorised explicitly in the chat after being told the budget was spent. The live site is current with the branch. Any further deploy needs the same decision again.
 - The repo is linked to Netlify, so pushes to main can trigger builds. Builder: pause automatic builds in the Netlify project before merging this branch to main, or that merge spends a second deploy.
 - Session state is React state by design (D2), so a browser reload resets selections, the scenario and the restatements. Deep links open at defaults — that is intended, not a bug.
 
